@@ -53,7 +53,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[660px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[124px] sm:min-h-[720px] lg:block lg:min-h-0 lg:pt-[84px]"
+      className="relative flex min-h-[620px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[124px] sm:min-h-[720px] lg:block lg:min-h-0 lg:pt-[84px]"
     >
       <div className="absolute inset-0 lg:hidden" aria-hidden="true">
         <Image
@@ -159,7 +159,7 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.9 }}
-        className="section-pad relative z-10 mt-auto flex items-end gap-3 pb-6 pt-24 sm:pb-8 sm:pt-32 lg:hidden"
+        className="section-pad relative z-10 md:mt-auto flex items-end gap-3 pb-6 pt-4 sm:pb-8 sm:pt-32 lg:hidden"
       >
         <BuiltCard />
         <CountCard />

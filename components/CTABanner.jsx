@@ -56,13 +56,13 @@ export default function CTABanner({
       />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/80 via-navy/20 to-transparent" />
 
-      <div className="container-x relative flex items-center py-8 lg:min-h-[500px] lg:py-10">
+      <div className="container-x relative flex items-center py-5 lg:min-h-[500px] lg:py-10">
         <Reveal className="relative w-full lg:w-[66%]">
           <div
             aria-hidden="true"
             className="absolute inset-0 hidden translate-x-[-6px] translate-y-[-6px] bg-brand lg:block [clip-path:polygon(0_12%,3%_0,80%_0,100%_78%,91%_100%,3%_100%,0_88%)]"
           />
-          <div className="relative rounded-2xl bg-white/95 px-6 py-7 shadow-2xl backdrop-blur sm:px-8 lg:rounded-none lg:py-7 lg:pl-10 lg:pr-24 lg:[clip-path:polygon(0_12%,3%_0,80%_0,100%_78%,91%_100%,3%_100%,0_88%)]">
+          <div className="relative rounded-2xl bg-white/95 p-5 md:px-6 md:py-7 shadow-2xl backdrop-blur sm:px-8 lg:rounded-none lg:py-7 lg:pl-10 lg:pr-24 lg:[clip-path:polygon(0_12%,3%_0,80%_0,100%_78%,91%_100%,3%_100%,0_88%)]">
             <p className="flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-dark">
               Let&apos;s build together
               <span className="h-px w-24 bg-brand" />
@@ -77,7 +77,7 @@ export default function CTABanner({
               Get expert advice and the best price on display racks, counters and trolleys.
             </p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            <div className="mt-4 flex flex-wrap justify-center items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setQuoteOpen(true)}
@@ -85,14 +85,7 @@ export default function CTABanner({
               >
                 Request a Quote <ArrowUpRight className="h-4 w-4" />
               </button>
-              <a
-                href={`tel:${contact.phoneHref}`}
-                onClick={() => handleCallClick({ source: "website" })}
-                className="inline-flex items-center gap-2 rounded-md border border-brand bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-brand-light"
-              >
-                <Phone className="h-4 w-4" /> {contact.phone}
-              </a>
-              <a
+               <a
                 href={waHref}
                 onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                 target="_blank"
@@ -101,13 +94,21 @@ export default function CTABanner({
               >
                 <MessageCircle className="h-4 w-4" /> WhatsApp
               </a>
+              <a
+                href={`tel:${contact.phoneHref}`}
+                onClick={() => handleCallClick({ source: "website" })}
+                className="inline-flex items-center gap-2 rounded-md border border-brand bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-brand-light"
+              >
+                <Phone className="h-4 w-4" /> {contact.phone}
+              </a>
+             
             </div>
 
-            <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3 sm:flex-nowrap">
+            <ul className="mt-4 flex flex-wrap items-center gap-x-2 md:gap-x-5 gap-y-3 sm:flex-nowrap">
               {ctaPerks.map(({ icon: Icon, title, sub }, n) => (
                 <li
                   key={title}
-                  className={`flex items-center gap-2.5 ${n > 0 ? "sm:border-l sm:border-slate-200 sm:pl-5" : ""}`}
+                  className={`flex items-center md:gap-2.5 ${n > 0 ? "sm:border-l sm:border-slate-200 sm:pl-5" : ""}`}
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-light text-navy">
                     <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />

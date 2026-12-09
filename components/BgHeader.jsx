@@ -79,19 +79,19 @@ export default function BgHeader({
 
   return (
     <MotionConfig reducedMotion="user">
-      <section className="relative flex min-h-[560px] flex-col overflow-hidden sm:min-h-[620px] lg:block lg:min-h-0 bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[84px]">
+      <section className="relative flex min-h-[300px] flex-col overflow-hidden sm:min-h-[620px] lg:block lg:min-h-0 bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[84px]">
         {/* Mobile / tablet background image */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden">
           <MediaSlot src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
           {/* Light wash so the dark text stays readable */}
-          <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/10" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/75 to-white/70" />
         </div>
 
         {/* Soft light panel */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-0 top-0 hidden h-full w-[48%] bg-gradient-to-r from-white/70 to-transparent lg:block"
-          style={{ clipPath: "polygon(0 0, 100% 0, 78% 100%, 0 100%)" }}
+         
         />
 
         {/* Left illustration */}
@@ -189,7 +189,7 @@ export default function BgHeader({
             {text && (
               <motion.p
                 variants={fadeUp}
-                className="mt-4 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] lg:text-[20px]"
+                className="mt-4 max-w-[500px] font-bold text-[16px] leading-relaxed text-black sm:mt-6 sm:text-[18px] lg:text-[20px]"
               >
                 {text}
               </motion.p>

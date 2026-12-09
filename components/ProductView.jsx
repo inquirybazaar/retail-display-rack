@@ -126,7 +126,7 @@ function Section({ id, lead, accent, blurb, children }) {
   return (
     <section
       id={id}
-      className="scroll-mt-36 border-t border-slate-200/70 py-12 first:border-t-0"
+      className="scroll-mt-36 border-t border-slate-200/70 py-6 md:py-12 first:border-t-0"
     >
       <div className="section-pad grid gap-6 lg:grid-cols-[240px_1fr] lg:gap-12">
         <header className="lg:sticky lg:top-40 lg:self-start">
@@ -372,7 +372,7 @@ export default function ProductView({ product, category, related, details, waNum
           { label: product.title },
         ]}
       />
-      <section className="pb-10 pt-24">
+      <section className="pb-10 pt-0 md:pt-24">
         <div className="section-pad">
           {/* <nav className="flex flex-wrap items-center gap-1.5 text-sm text-navy/60">
             <Link href="/" className="hover:text-brand">Home</Link>
@@ -384,7 +384,7 @@ export default function ProductView({ product, category, related, details, waNum
             <span className="font-semibold text-navy">{product.title}</span>
           </nav> */}
 
-          <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="mt-8 grid items-start gap-5 md:grid-cols-2 md:gap-14">
             {/* ---- Gallery ---- */}
             <div>
               <div className={`${CARD} relative aspect-[4/3] overflow-hidden`}>
@@ -445,11 +445,11 @@ export default function ProductView({ product, category, related, details, waNum
                 {words.join(" ")} <span style={{ color: BLUE }}>{last}</span>
               </h2>
 
-              <p className="mt-4 max-w-full text-[20px] leading-relaxed text-navy/75">
+              <p className="mt-4 max-w-full text-base md:text-[20px] leading-relaxed text-navy/75">
                 {product.desc}
               </p>
 
-              <div className="mt-8 space-y-6 border-t border-slate-200/70 pt-6">
+              <div className="mt-2 md:mt-8 space-y-6 border-t border-slate-200/70 pt-2 md:pt-6">
                 {/* <div>
                   <p className="text-sm font-semibold text-navy">Available Sizes</p>
                   <div className="mt-3 flex flex-wrap gap-2">
@@ -502,11 +502,11 @@ export default function ProductView({ product, category, related, details, waNum
               </div>
 
               {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-3">
+              <div className="mt-2 md:mt-8 flex justify-evenly md:justify-start md:flex-wrap items-center gap-1 md:gap-3">
                 <button
                   type="button"
                   onClick={openQuote}
-                  className="btn-orange !py-3"
+                  className="btn-orange px-5 !py-3"
                 >
                   Get a Quote
                   <ArrowRight className="h-4 w-4" />
@@ -514,7 +514,7 @@ export default function ProductView({ product, category, related, details, waNum
                 <a
                   href={details.brochure}
                   download
-                  className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-[#1f5fd6] bg-white px-5 text-sm font-semibold text-[#1f5fd6] transition hover:bg-[#1f5fd6] hover:text-white"
+                  className="inline-flex h-11 items-center gap-2 rounded-full border-2 border-[#1f5fd6] bg-white px-5 md:px-5 text-sm font-semibold text-[#1f5fd6] transition hover:bg-[#1f5fd6] hover:text-white"
                 >
                   <Download className="h-4 w-4" />
                   Brochure
@@ -532,7 +532,7 @@ export default function ProductView({ product, category, related, details, waNum
               </div>
 
               {/* Key specs at a glance */}
-              <dl className="mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm sm:grid-cols-4 sm:divide-x sm:divide-slate-100">
+              <dl className="mt-6 md:mt-8 grid grid-cols-2 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-sm sm:grid-cols-4 sm:divide-x sm:divide-slate-100">
                 {[
                   { icon: MoveVertical, label: "Height", value: specs.height },
                   { icon: MoveHorizontal, label: "Length", value: specs.length },

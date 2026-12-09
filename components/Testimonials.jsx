@@ -337,7 +337,7 @@ useEffect(() => {
       className="bg-soft relative"
       style={{ height: `${(total + 1) * SCROLL_PER_REVIEW}vh` }}
     >
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+      <div className="sticky top-0 flex py-6 md:py-2 md:h-screen items-center overflow-hidden">
         <div className="section-pad mx-auto w-full max-w-[1300px]">
           {/* heading */}
           <div className="mb-6 flex flex-col gap-4 lg:mb-8 lg:flex-row lg:items-end lg:justify-between">

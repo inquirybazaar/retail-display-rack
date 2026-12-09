@@ -242,7 +242,7 @@ export default function WhyChooseUs() {
         id="why"
         data-live={onScreen && !videoOpen}
         onPointerMove={onMove}
-        className="bg-soft relative overflow-hidden pb-12 pt-12"
+        className="bg-soft relative overflow-hidden py-6 md:py-12"
       >
         <style>{LOOP_CSS}</style>
 
@@ -275,7 +275,7 @@ export default function WhyChooseUs() {
           </Parallax>
         </div>
 
-        <div className="section-pad relative grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+        <div className="section-pad relative grid items-center gap-6 lg:grid-cols-[1.05fr_1fr] md:gap-20">
           <motion.div
             variants={stagger(0.09)}
             initial="hidden"

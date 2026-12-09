@@ -225,8 +225,8 @@ export default function Footer() {
       </div>
 
 {/* Main content */}
-<div className="relative z-10 max-w-[1450px] mx-auto px-6 md:px-12 pt-16 pb-14">
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1.35fr] gap-12 
+<div className="relative z-10 max-w-[1450px] mx-auto px-6 md:px-12  py-6 md:py-14">
+  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1.5fr_1.35fr] gap-6 
   lg:gap-6 xl:gap-10">
     {/* About */}
     <div className="sm:col-span-2 lg:col-span-1 max-w-[400px]">

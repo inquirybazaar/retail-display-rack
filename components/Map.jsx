@@ -14,7 +14,7 @@ export default function Map({
   const directions = `https://www.google.com/maps/dir/?api=1&destination=${query}`
 
   return (
-    <section className="mx-auto w-[90%] py-12">
+    <section className="mx-auto w-[90%] py-6 md:py-12">
       <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 className="text-2xl font-semibold">Find us</h2>

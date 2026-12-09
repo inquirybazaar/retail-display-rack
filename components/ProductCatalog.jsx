@@ -5,7 +5,7 @@ import { catalogue, categoryList } from "@/data/products";
 
 export default function ProductCatalog() {
   return (
-    <section id="catalogue" className="bg-white py-10">
+    <section id="catalogue" className="bg-white py-6 md:py-10">
       <div className="section-pad">
         <span className="eyebrow">
           <span className="h-[2px] w-5 bg-brand" /> Product Range
@@ -14,7 +14,7 @@ export default function ProductCatalog() {
           Shop by <span className="text-brand">Category</span>
         </h2>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:mt-8 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-5 sm:mt-8 sm:gap-5 lg:grid-cols-3 xl:grid-cols-5">
           {categoryList.map((c) => {
             const items = catalogue.filter((p) => p.category === c.name);
 
@@ -49,7 +49,7 @@ export default function ProductCatalog() {
           })}
         </div>
 
-        <div className="mt-8 flex justify-center sm:mt-10">
+        <div className="mt-8 flex justify-start md:justify-center sm:mt-10">
           <Link href="/products" className="btn-orange !py-3">
             Browse all {catalogue.length} products
             <ArrowRight className="h-4 w-4" />

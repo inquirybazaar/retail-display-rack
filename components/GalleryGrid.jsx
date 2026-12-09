@@ -111,7 +111,7 @@ export default function GalleryGrid() {
   }
 
   return (
-    <section className="bg-gradient-to-b from-white to-[#f4f7fc] py-16 max-[720px]:py-10">
+    <section className="bg-gradient-to-b from-white to-[#f4f7fc] py-6 max-[720px]:py-10">
       <div className="mx-auto w-full max-w-[1600px] px-5 sm:px-8 lg:px-12">
         <header className="mx-auto mb-10 max-w-2xl text-center">
   <span className="text-xl font-bold uppercase tracking-[0.2em] text-brand">Our Work</span>

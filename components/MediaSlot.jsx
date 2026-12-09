@@ -13,7 +13,7 @@ export default function MediaSlot({ src, alt, className = "", loading }) {
       >
         <ImageIcon className="h-6 w-6" />
         <span>{alt}</span>
-        <span className="text-[10px] opacity-70">{src}</span>
+        <span className="text-[10px] opacity-100">{src}</span>
       </div>
     );
   }

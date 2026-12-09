@@ -139,7 +139,7 @@ export default function AboutUs() {
   return (
     <section id="about" className="relative overflow-x-clip bg-white py-10 lg:py-18">
       <div className="section-pad mx-auto w-full max-w-[1400px]">
-        <div className="grid items-center gap-14 lg:grid-cols-[1.02fr_1fr] lg:gap-20">
+        <div className="grid items-center gap-5 lg:grid-cols-[1.02fr_1fr] md:gap-20">
           {/* ---------- photo collage ---------- */}
           <div className="relative mx-auto w-full max-w-[560px] pb-14 pr-6 sm:pr-10 lg:mx-0">
             <div
@@ -233,7 +233,7 @@ export default function AboutUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.7, ease: "easeOut" }}
-          className="relative mt-16 overflow-hidden rounded-3xl bg-[#0f1f4b] px-6 py-9 text-white lg:mt-24 lg:px-12 lg:py-12"
+          className="relative mt-10 overflow-hidden rounded-3xl bg-[#0f1f4b] px-6 py-9 text-white md:mt-24 lg:px-12 lg:py-12"
           style={{
             backgroundImage:
               "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",

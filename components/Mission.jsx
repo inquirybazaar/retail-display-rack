@@ -23,7 +23,7 @@ const items = [
 
 export default function Mission() {
   return (
-    <section className="relative w-full overflow-hidden bg-white py-16 md:py-20">
+    <section className="relative w-full overflow-hidden bg-white py-6 md:py-20">
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-6 md:px-10 lg:grid-cols-[0.85fr_1fr_1fr] lg:gap-10 xl:px-16">
 
         {/* Section Introduction */}

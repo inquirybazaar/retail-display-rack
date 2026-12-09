@@ -38,7 +38,7 @@ export default function Products() {
   }, []);
 
   return (
-    <section id="products" className="bg-soft overflow-hidden py-20">
+    <section id="products" className="bg-soft overflow-hidden py-6 md:py-20">
       <div className="section-pad grid items-center gap-10 lg:grid-cols-[360px_1fr]">
         <motion.div
           initial={{ opacity: 0, x: -40 }}

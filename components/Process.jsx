@@ -8,7 +8,11 @@ import {
   useScroll,
   useTransform,
 } from "framer-motion";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Pagination, A11y } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
 import { steps } from "@/data/content";
 
 const STAIR_BASE = 13; // left gap so row 1 also has room for the speed streaks
@@ -378,6 +382,92 @@ function StepRow({ step, index, isLast }) {
 
 /* ---------- Section ---------- */
 
+function MobileProcessSlider() {
+  const swiperRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  return (
+    <div className="min-w-0 pb-8 pt-5 md:hidden">
+      <Swiper
+        modules={[Pagination, A11y]}
+        slidesPerView={1}
+        spaceBetween={16}
+        autoHeight
+        pagination={{ clickable: true }}
+        onSwiper={(swiper) => { swiperRef.current = swiper; }}
+        onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
+        className="process-mobile-swiper !pb-10"
+      >
+        {steps.map((step, index) => {
+          const extra = EXTRA[index] ?? {};
+          const description = step.description ?? extra.description;
+          const points = step.points ?? extra.points ?? [];
+          const note = step.note ?? extra.note;
+          const src = step.image ?? STEP_IMAGES[index] ?? `/process/step-${index + 1}.jpg`;
+
+          return (
+            <SwiperSlide key={step.title}>
+              <div className="overflow-hidden rounded-3xl border border-navy/10 bg-white shadow-sm">
+                <div className="relative h-[220px] overflow-hidden sm:h-[300px]">
+                  <CardImage src={src} alt={step.title} number={index + 1} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+                  <span className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-brand text-lg font-bold text-white shadow-orange">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 p-5">
+                    <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
+                      Step {index + 1} / {steps.length}
+                    </span>
+                    <h3 className="text-2xl font-extrabold leading-tight text-white">{step.title}</h3>
+                  </div>
+                </div>
+                <div className="relative p-4 sm:p-6">
+                  <div className="mb-4 flex items-center gap-2">
+                    <span className="h-[2px] w-6 bg-brand" />
+                    <span className="text-xs font-bold uppercase tracking-widest text-brand">{extra.tag ?? `Step ${index + 1}`}</span>
+                  </div>
+                  {description && <p className="text-sm leading-relaxed text-navy/75">{description}</p>}
+                  <div className="mt-5 grid gap-2">
+                    {points.map((point, i) => (
+                      <div key={i} className="flex items-center gap-3 rounded-xl border border-navy/5 bg-soft p-3">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-white"><Check className="h-3.5 w-3.5" /></span>
+                        <span className="text-xs font-semibold leading-snug text-navy sm:text-sm">{point}</span>
+                      </div>
+                    ))}
+                  </div>
+                  {note && (
+                    <div className="mt-5 flex items-center gap-2 rounded-xl bg-[#0f1f4b] px-4 py-3 text-xs font-semibold text-white">
+                      <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-brand" />{note}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
+      <div className="mt-1 flex items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-widest text-navy/50">Our Process</p>
+          <p className="mt-1 text-lg font-bold text-navy">{String(activeIndex + 1).padStart(2, "0")}<span className="text-sm font-medium text-navy/40"> / {String(steps.length).padStart(2, "0")}</span></p>
+        </div>
+        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-navy/10">
+          <div className="h-full rounded-full bg-brand transition-all duration-300" style={{ width: `${steps.length ? ((activeIndex + 1) / steps.length) * 100 : 0}%` }} />
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <button type="button" aria-label="Previous step" disabled={activeIndex === 0} onClick={() => swiperRef.current?.slidePrev()} className="flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 bg-white text-navy transition hover:bg-navy hover:text-white disabled:cursor-not-allowed disabled:opacity-30"><ChevronLeft className="h-5 w-5" /></button>
+          <button type="button" aria-label="Next step" disabled={activeIndex >= steps.length - 1} onClick={() => swiperRef.current?.slideNext()} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
+        </div>
+      </div>
+      <style jsx global>{`
+        .process-mobile-swiper .swiper-pagination { bottom: 8px; }
+        .process-mobile-swiper .swiper-pagination-bullet { width: 7px; height: 7px; opacity: 1; background: #cbd5e1; transition: all 0.3s ease; }
+        .process-mobile-swiper .swiper-pagination-bullet-active { width: 24px; border-radius: 10px; background: #f58220; }
+      `}</style>
+    </div>
+  );
+}
+
 export default function Process() {
   const pinned = useIsPinned();
 
@@ -407,7 +497,8 @@ export default function Process() {
       </div>
 
       <div className="section-pad mx-auto w-full max-w-[1400px]">
-        <ol className="pb-4 pt-12 xl:pt-[4vh]">
+        <MobileProcessSlider />
+        <ol className="hidden pb-4 pt-5 md:block md:pt-12 xl:pt-[4vh]">
           {steps.map((step, i) => (
             <StepRow
               key={step.title}

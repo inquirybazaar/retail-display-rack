@@ -9,8 +9,8 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="bg-soft py-20">
-      <div className="section-pad grid gap-12 lg:grid-cols-[340px_1fr]">
+    <section id="faq" className="bg-soft py-6 md:py-20">
+      <div className="section-pad grid gap-8 md:gap-12 lg:grid-cols-[340px_1fr]">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
