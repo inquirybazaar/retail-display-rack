@@ -199,7 +199,7 @@ Contact: ${phone}`;
     <MotionConfig reducedMotion="user">
       <section
         id="contact"
-        className="relative overflow-hidden bg-[#F7F9FC] py-0 sm:py-12 md:py-20"
+        className="relative overflow-hidden bg-[#F7F9FC] py-0 "
       >
         <div className="mx-auto max-w-[1600px]">
           <div className="relative grid overflow-hidden bg-white shadow-[0_20px_70px_rgba(15,42,92,0.10)] lg:min-h-[760px] lg:grid-cols-[43%_57%]">
