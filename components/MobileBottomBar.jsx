@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { FaHome, FaIdBadge, FaBoxes, FaMailBulk, FaPhoneAlt } from "react-icons/fa";
 import { contact } from "@/data/content";
 import { categoryList, catalogue } from "@/data/products";
+import { handleCallClick } from "@/lib/track";
 
 const itemCls =
   "flex h-16 flex-col items-center justify-end gap-1 pb-2 text-[12px] max-[360px]:text-[11px] font-medium leading-none focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand";
@@ -183,6 +184,7 @@ export default function MobileBottomBar() {
           <li>
             <a
               href={`tel:${contact.phoneHref}`}
+              onClick={() => handleCallClick({ source: "website" })}
               className={`${itemCls} text-black`}
             >
               <FaPhoneAlt size={20} aria-hidden="true" />

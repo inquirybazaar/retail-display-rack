@@ -16,6 +16,7 @@ import {
 import { Footernav } from "@/data/content";
 import { Logo } from "./Navbar";
 import { categoryList } from "@/data/products";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 const contact = {
   address: "Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043",
@@ -127,6 +128,11 @@ function ContactColumn() {
             <li key={label}>
               <a
                 href={href}
+                onClick={
+                  href.startsWith("tel:")
+                    ? () => handleCallClick({ source: "website" })
+                    : undefined
+                }
                 {...(external && { target: "_blank", rel: "noopener noreferrer" })}
                 className="group flex items-start gap-3 text-[14px] leading-6 text-slate-600 hover:text-[#0a1f44] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a1f44] rounded-sm"
               >
@@ -145,6 +151,7 @@ function ContactColumn() {
 
       <a
         href={whatsappHref}
+        onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
         target="_blank"
         rel="noopener noreferrer"
         className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-3 text-[14px] font-semibold text-[#0a1f44] hover:bg-[#1ebe5a] transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a1f44] focus-visible:ring-offset-2"

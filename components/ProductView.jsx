@@ -46,6 +46,7 @@ import WhatsAppIcon from "./WhatsAppIcon";
 import BgHeader from "./BgHeader";
 import QuoteModal from "./QuoteModal";
 import CTABanner from "./CTABanner";
+import { handleWhatsappClick } from "@/lib/track";
 
 const BLUE = "#1f5fd6";
 const CARD = "rounded-2xl border border-slate-200/70 bg-white shadow-sm";
@@ -440,9 +441,9 @@ export default function ProductView({ product, category, related, details, waNum
                 {category.name}
               </span>
 
-              <h1 className="mt-4 text-4xl font-bold tracking-tight text-navy sm:text-4xl">
+              <h2 className="mt-4 text-4xl font-bold tracking-tight text-navy sm:text-4xl">
                 {words.join(" ")} <span style={{ color: BLUE }}>{last}</span>
-              </h1>
+              </h2>
 
               <p className="mt-4 max-w-full text-[20px] leading-relaxed text-navy/75">
                 {product.desc}
@@ -520,6 +521,7 @@ export default function ProductView({ product, category, related, details, waNum
                 </a>
                 <a
                   href={wa}
+                  onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`WhatsApp us about ${product.title}`}

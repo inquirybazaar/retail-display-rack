@@ -1,3 +1,7 @@
+"use client";
+
+import { handleCallClick } from "@/lib/track";
+
 const cities = [
   ["Delhi", "/retail-display-in-delhi"],
   ["Noida", "/retail-display-in-noida"],
@@ -20,7 +24,11 @@ export default function FinalCta() {
               <a href="#ggn-quote" className="inline-flex min-h-[50px] items-center rounded-lg bg-brand px-6 text-[15px] font-bold text-navy transition hover:bg-orange-600 hover:text-white">
                 Book Free Site Visit
               </a>
-              <a href="tel:+918587901795" className="inline-flex min-h-[50px] items-center rounded-lg border-2 border-navy px-6 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white">
+              <a
+                href="tel:+918587901795"
+                onClick={() => handleCallClick({ source: "website" })}
+                className="inline-flex min-h-[50px] items-center rounded-lg border-2 border-navy px-6 text-[15px] font-bold text-navy transition hover:bg-navy hover:text-white"
+              >
                 Call +91 8587901795
               </a>
             </div>

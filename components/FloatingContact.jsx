@@ -3,6 +3,7 @@
 import { contact } from "@/data/content"
 import { motion, MotionConfig } from "framer-motion"
 import { FaWhatsapp } from "react-icons/fa"
+import { handleCallClick, handleWhatsappClick } from "@/lib/track"
 
 const Call = () => (
   <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -29,6 +30,7 @@ export default function FloatingContact() {
           <a
             className={linkCls}
             href={`https://wa.me/${contact.phoneHref}`}
+            onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Chat with us on WhatsApp"
@@ -44,6 +46,7 @@ export default function FloatingContact() {
           <a
             className={linkCls}
             href={`tel:${contact.phoneHref}`}
+            onClick={() => handleCallClick({ source: "website" })}
             aria-label="Call us"
           >
             <span className={labelCls}>Call us</span>

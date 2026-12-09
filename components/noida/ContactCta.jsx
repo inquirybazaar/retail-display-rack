@@ -1,3 +1,7 @@
+"use client";
+
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
+
 export default function ContactCta() {
   return (
     <section className="border-b border-gray-200 bg-white">
@@ -9,7 +13,11 @@ export default function ContactCta() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="#noida-quote" className="btn-orange">Get My Package Price</a>
-            <a href="https://wa.me/918587901795?text=Please%20send%20me%20your%20Noida%20display%20rack%20packages" className="btn-navy">
+            <a
+              href="https://wa.me/918587901795?text=Please%20send%20me%20your%20Noida%20display%20rack%20packages"
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+              className="btn-navy"
+            >
               Get Packages on WhatsApp
             </a>
           </div>
@@ -18,7 +26,16 @@ export default function ContactCta() {
           <h3 className="text-lg font-bold text-navy">Arya Insulation Private Limited</h3>
           <address className="flex flex-col gap-3 break-words text-[15px] not-italic">
             <p><strong>Address:</strong> Ground Floor, Plot AT Kh No-13, 18/1 and 8 G, near Cocacola Factory, Najafgarh, South West Delhi-110043</p>
-            <p><strong>Phone:</strong> <a href="tel:+918587901795" className="underline">+91 8587901795</a></p>
+            <p>
+              <strong>Phone:</strong>{" "}
+              <a
+                href="tel:+918587901795"
+                onClick={() => handleCallClick({ source: "website" })}
+                className="underline"
+              >
+                +91 8587901795
+              </a>
+            </p>
             <p><strong>Email:</strong> <a href="mailto:aryaindustry36@gmail.com" className="underline">aryaindustry36@gmail.com</a></p>
           </address>
           <iframe

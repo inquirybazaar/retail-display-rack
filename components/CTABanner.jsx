@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/Reveal";
 import QuoteModal from "@/components/QuoteModal";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 const CTA_BG = "/hero.webp";
 const contact = {
@@ -86,12 +87,14 @@ export default function CTABanner({
               </button>
               <a
                 href={`tel:${contact.phoneHref}`}
+                onClick={() => handleCallClick({ source: "website" })}
                 className="inline-flex items-center gap-2 rounded-md border border-brand bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-brand-light"
               >
                 <Phone className="h-4 w-4" /> {contact.phone}
               </a>
               <a
                 href={waHref}
+                onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-md bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1fb455]"

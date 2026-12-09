@@ -85,7 +85,7 @@ export default function DelhiRackPriceSection() {
           </div>
 
           {/* HEADING */}
-          <h1 className="text-[48px] font-extrabold leading-[1.02] tracking-[-2px] text-[#102f5d] sm:text-[60px] lg:text-[68px]">
+          <h2 className="text-[48px] font-extrabold leading-[1.02] tracking-[-2px] text-[#102f5d] sm:text-[60px] lg:text-[68px]">
             Supermarket
             <br />
             Rack Price
@@ -93,7 +93,7 @@ export default function DelhiRackPriceSection() {
             <span className="relative inline-block italic text-[#ff9f19]">
               in Delhi
             </span>
-          </h1>
+          </h2>
 
           {/* DESCRIPTION */}
           <p className="mt-8 max-w-[340px] text-[18px] font-medium leading-relaxed text-[#52617e]">

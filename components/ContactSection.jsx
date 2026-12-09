@@ -15,6 +15,7 @@ import {
   UserRound,
 } from "lucide-react";
 import axios from "axios";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 const requirements = [
   "Supermarket & Grocery Racks",
@@ -256,6 +257,11 @@ Contact: ${phone}`;
                     <motion.a
                       key={item.label}
                       href={item.href}
+                      onClick={
+                        item.href.startsWith("tel:")
+                          ? () => handleCallClick({ source: "website" })
+                          : undefined
+                      }
                       {...(item.label === "Visit Us"
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -396,6 +402,7 @@ Contact: ${phone}`;
                     </p>
                     <a
                       href={whatsappUrl}
+                      onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className={`mt-6 inline-flex h-12 w-full max-w-xs items-center justify-center rounded-xl bg-green-600 px-6 font-semibold text-white transition active:scale-[0.98] ${HOVER}:hover:bg-green-700`}

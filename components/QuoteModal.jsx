@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { X, CheckCircle2 } from "lucide-react";
 import axios from "axios";
 import { categoryList } from "@/data/products";
+import { handleWhatsappClick } from "@/lib/track";
 
 const products = categoryList.map((category) => category.name);
 
@@ -329,6 +330,7 @@ Contact: ${phone}`;
                     </p>
                     <a
                       href={whatsappUrl}
+                      onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="mt-6 rounded-xl bg-green-600 px-6 py-3 text-sm font-semibold text-white hover:bg-green-700"

@@ -17,6 +17,7 @@ import MediaSlot from "./MediaSlot";
 import TopBar from "./TopBar";
 import QuoteModal from "./QuoteModal";
 import { FaWhatsapp } from "react-icons/fa";
+import { handleWhatsappClick } from "@/lib/track";
 
 const WHATSAPP_NUMBER = "918587901795";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
@@ -253,6 +254,7 @@ export default function Navbar() {
           {/* Tablet and desktop */}
           <div className="hidden items-center gap-3 md:flex">
             <a
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -519,6 +521,7 @@ export default function Navbar() {
           <div className="md:hidden">
             <a
               href={WHATSAPP_URL}
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-3 flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-[#073b1c]"

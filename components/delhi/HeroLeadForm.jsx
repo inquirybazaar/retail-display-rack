@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import axios from "axios";
+import { handleWhatsappClick } from "@/lib/track";
 
 const points = [
   "Free site visit and display layout in Delhi",
@@ -208,6 +209,7 @@ Contact: ${phone}`;
             </p>
             <a
               href={whatsappUrl}
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-2 inline-flex min-h-[46px] w-full items-center justify-center rounded-lg bg-green-600 px-6 font-semibold text-white"
@@ -299,7 +301,11 @@ Contact: ${phone}`;
               {loading ? "Sending..." : <>Get My Free Layout &amp; Quote</>}
             </button>
             <span className="text-center text-[13px] text-gray-600">No advance for the site visit · We never share your number</span>
-            <a href="https://wa.me/918587901795" className="text-center text-sm font-semibold underline">
+            <a
+              href="https://wa.me/918587901795"
+              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+              className="text-center text-sm font-semibold underline"
+            >
               Prefer WhatsApp? Chat with us →
             </a>
           </form>

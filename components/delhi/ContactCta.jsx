@@ -1,3 +1,7 @@
+"use client";
+
+import { handleCallClick } from "@/lib/track";
+
 export default function ContactCta() {
   return (
     <section id="delhi-contact" className="border-b border-gray-200 bg-white">
@@ -10,7 +14,11 @@ export default function ContactCta() {
           </p>
           <div className="flex flex-wrap gap-3">
             <a href="#delhi-quote" className="btn-orange">Book Free Site Visit</a>
-            <a href="tel:+918587901795" className="inline-flex items-center rounded-full border-2 border-navy px-7 py-3 text-[15px] font-semibold text-navy hover:border-brand hover:text-brand">
+            <a
+              href="tel:+918587901795"
+              onClick={() => handleCallClick({ source: "website" })}
+              className="inline-flex items-center rounded-full border-2 border-navy px-7 py-3 text-[15px] font-semibold text-navy hover:border-brand hover:text-brand"
+            >
               Call +91 8587901795
             </a>
           </div>
@@ -19,7 +27,16 @@ export default function ContactCta() {
           <h3 className="text-lg font-bold text-navy">Arya Insulation Private Limited</h3>
           <address className="flex flex-col gap-3 break-words text-[15px] not-italic">
             <p><strong>Address:</strong> Ground Floor, Plot AT Kh No-13, 18/1 and 8 G, near Cocacola Factory, Najafgarh, South West Delhi-110043</p>
-            <p><strong>Phone:</strong> <a href="tel:+918587901795" className="underline">+91 8587901795</a></p>
+            <p>
+              <strong>Phone:</strong>{" "}
+              <a
+                href="tel:+918587901795"
+                onClick={() => handleCallClick({ source: "website" })}
+                className="underline"
+              >
+                +91 8587901795
+              </a>
+            </p>
             <p><strong>Email:</strong> <a href="mailto:aryaindustry36@gmail.com" className="underline">aryaindustry36@gmail.com</a></p>
             <p><strong>Hours:</strong> Mon–Sat, 9:30 am – 7 pm</p>
           </address>

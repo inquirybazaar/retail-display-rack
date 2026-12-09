@@ -30,9 +30,9 @@ export default function Category({ category }) {
 
       <section className="bg-soft pb-28 pt-4 md:pb-20">
         <div className="section-pad">
-          <h1 className="mt-4 text-[34px] font-extrabold tracking-tight sm:text-[40px]">
+          <h2 className="mt-4 text-[34px] font-extrabold tracking-tight sm:text-[40px]">
             <span className="text-brand">{category.name}</span>
-          </h1>
+          </h2>
           <p className="mt-2 text-[15px] text-navy/70">
             {items.length} {items.length === 1 ? "product" : "products"}
           </p>

@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { handleCallClick, handleWhatsappClick } from "@/lib/track";
 
 const WHATSAPP_NUMBER = "918587901795"; 
 const PHONE_NUMBER = "+918587901795";
@@ -143,6 +146,7 @@ export default function ProductCard({ p }) {
 
           <a
             href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
+            onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Enquire about ${name} on WhatsApp`}
@@ -153,6 +157,7 @@ export default function ProductCard({ p }) {
 
           <a
             href={`tel:${PHONE_NUMBER}`}
+            onClick={() => handleCallClick({ source: "website" })}
             aria-label="Call Arya Display Rack"
             className="relative z-20 grid h-9 place-items-center rounded-lg bg-navy text-white transition active:scale-95 sm:h-11 sm:w-11 sm:shrink-0 sm:rounded-xl [@media(hover:hover)]:hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >

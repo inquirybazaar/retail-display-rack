@@ -1,3 +1,7 @@
+"use client";
+
+import { handleWhatsappClick } from "@/lib/track";
+
 const racks = [
   {
     name: "Wall Channel Display Systems",
@@ -56,7 +60,11 @@ export default function PopularRacks() {
         </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-200 p-5">
           <strong>Want every display size and price in one place?</strong>
-          <a href="https://wa.me/918587901795?text=Please%20send%20me%20the%20Delhi%20retail%20display%20rack%20price%20list" className="btn-navy">
+          <a
+            href="https://wa.me/918587901795?text=Please%20send%20me%20the%20Delhi%20retail%20display%20rack%20price%20list"
+            onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+            className="btn-navy"
+          >
             Send Me the Price List on WhatsApp
           </a>
         </div>

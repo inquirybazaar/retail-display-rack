@@ -1,3 +1,7 @@
+"use client";
+
+import { handleWhatsappClick } from "@/lib/track";
+
 const swatches = [
   { name: "Matte black", cls: "bg-slate-800" },
   { name: "Signal white", cls: "bg-white border-b border-slate-200" },
@@ -25,6 +29,7 @@ export default function Finishes() {
           </p>
           <a
             href="https://wa.me/918587901795?text=Please%20share%20display%20finish%20options%20for%20my%20Gurugram%20store"
+            onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
             className="mt-1 inline-flex min-h-[48px] w-fit items-center rounded-lg bg-navy px-5 text-[15px] font-bold text-white transition hover:bg-brand hover:text-navy"
           >
             See Finish Samples on WhatsApp

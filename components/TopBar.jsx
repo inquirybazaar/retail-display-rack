@@ -1,5 +1,8 @@
+"use client";
+
 import { contact } from "@/data/content";
 import { Clock } from "lucide-react";
+import { handleCallClick } from "@/lib/track";
 
 const Phone = () => (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="shrink-0">
@@ -28,7 +31,11 @@ export default function TopBar() {
             sm+:     opening hours join in
             lg+:     GSTIN on the right */}
         <div className="flex min-w-0 flex-1 items-center justify-between gap-3 sm:flex-none sm:justify-start sm:gap-6 lg:gap-[26px]">
-          <a href={`tel:${contact.phoneHref}`} className={`${linkCls} shrink-0`}>
+          <a
+            href={`tel:${contact.phoneHref}`}
+            onClick={() => handleCallClick({ source: "website" })}
+            className={`${linkCls} shrink-0`}
+          >
             <Phone />
             <span className={textCls}>{contact.phone}</span>
           </a>

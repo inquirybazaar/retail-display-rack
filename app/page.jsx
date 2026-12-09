@@ -14,11 +14,33 @@ import DelhiRackPriceSection from "@/components/DelhiRackPriceSection";
 export const metadata = {
   title: "Display Steel Rack Manufacturer in India | Arya Insulation",
   description: "Display steel rack manufacturer with an in-house unit in Delhi. Powder-coated racks for supermarket, garment, medical and mobile shops. Pan-India supply.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
+const homePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://retaildisplayracks.in/#webpage",
+  url: "https://retaildisplayracks.in/",
+  name: "Arya Insulation - Retail Display Racks",
+  isPartOf: {
+    "@id": "https://retaildisplayracks.in/#website",
+  },
+  about: {
+    "@id": "https://retaildisplayracks.in/#organization",
+  },
+  inLanguage: "en-IN",
 };
 
 export default function Home() {
   return (
     <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homePageSchema) }}
+      />
       <Hero />
       <Products />
       <AboutUs/>
