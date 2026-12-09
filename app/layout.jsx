@@ -12,7 +12,7 @@ const siteSchema = {
     {
       "@type": "Organization",
       "@id": "https://retaildisplayracks.in/#organization",
-      name: "Arya Insulation",
+      name: "Arya Insulation Pvt. Ltd.",
       url: "https://retaildisplayracks.in/",
       description:
         "Arya Insulation provides retail display racks, shop display racks, supermarket racks and retail shelving solutions.",
