@@ -100,7 +100,7 @@ export const industries = [
   { name: "Fixtures & Accessories", image: "/products/two-way-garment-retail-display-stand.webp", desc: "Slatwall, pegboards and custom branded stands.", cat: "Fixtures & Accessories" },
   { name: "Counters, Trolleys & Baskets", image: "/products/onion_potato.webp", desc: "Checkout counters, trolleys and baskets.", cat: "Counters, Trolleys & Baskets" },
 ].map(({ cat, ...i }) => ({
-  ...i,
+  ...i, 
   stats: [
     { icon: "briefcase", value: String(count(cat)), label: "products" },
     { icon: "shield", value: "100%", label: "made in India" },
