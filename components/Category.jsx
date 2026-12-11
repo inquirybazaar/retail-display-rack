@@ -3,7 +3,7 @@ import CategorySlider from "@/components/CategorySlider";
 import { catalogue } from "@/data/products";
 import BgHeader from "./BgHeader";
 
-export default function Category({ category }) {
+export default function Category({ category, h1 }) {
   const items = catalogue.filter((p) => p.category === category.name);
 
   // the filter lists this category's products
@@ -15,7 +15,7 @@ export default function Category({ category }) {
   return (
     <main className="overflow-x-clip">
       <BgHeader
-        title={category.name}
+        title={h1 || category.name}
         eyebrow="Need a bulk Order for this product"
         accent="#f97316"
         text="Display racks, counters, trolleys and baskets built for supermarkets, garment stores and retail shops. Pick a product or scroll through everything."

@@ -122,7 +122,7 @@ function Media({ video }) {
       {!broken && (
         <img
           src={video.thumb}
-          alt=""
+          alt="Thumbnail linking to an Arya Insulation retail display rack video"
           loading="lazy"
           onError={() => setBroken(true)}
           className="absolute inset-0 h-full w-full object-cover"

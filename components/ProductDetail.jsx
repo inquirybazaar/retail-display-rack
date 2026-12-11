@@ -3,7 +3,7 @@ import { company } from "@/data/content";
 import { getProductDetails } from "@/data/product-source.mjs";
 import ProductView from "@/components/ProductView";
 
-export default function ProductDetail({ product }) {
+export default function ProductDetail({ product, h1, link }) {
   const category = categoryList.find((c) => c.name === product.category);
   const details = getProductDetails(product, company);
 
@@ -28,6 +28,8 @@ export default function ProductDetail({ product }) {
         product={{
           slug: product.slug,
           title: product.title,
+          h1,
+          link,
           subtitle: product.subtitle,
           desc: product.desc,
           image: product.image,

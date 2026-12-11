@@ -7,8 +7,19 @@ const PHONE = "+918587901795";
 const ADDRESS = "Ground Floor Plot AT Kh No-13. 18/1 And 8 G Near Cocacola Factory Najafgarh South West Delhi-110043";
 
 export const metadata = {
-  title: `Privacy Policy | Arya Insulation Pvt. Ltd.`,
-  description: `How Arya Insulation Pvt. Ltd. collects, uses and protects the details you share when you enquire about display steel racks or request a quote.`,
+  title: "Privacy Policy | Arya Insulation Pvt Ltd",
+  description: "Review how Arya Insulation collects and uses information shared through website forms, rack enquiries and quotation requests. Read the privacy policy.",
+  keywords: "Arya Insulation privacy policy",
+  alternates: { canonical: "/privacy-policy" },
+  openGraph: {
+    title: "Privacy Policy | Arya Insulation Pvt Ltd",
+    description: "Review how Arya Insulation collects and uses information shared through website forms, rack enquiries and quotation requests. Read the privacy policy.",
+    url: "/privacy-policy",
+    siteName: "Arya Insulation",
+    type: "website",
+    images: [{ url: "/products_banner_.webp", alt: "Range of steel retail display racks for different shop categories" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const sections = [

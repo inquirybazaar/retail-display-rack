@@ -361,7 +361,7 @@ export default function ProductView({ product, category, related, details, waNum
   return (
     <div className="bg-soft pb-16">
       <BgHeader
-        title={product.title}
+        title={product.h1 || product.title}
         eyebrow="Need a bulk Order for this product"
         accent="#f97316"
         text="Display racks, counters, trolleys and baskets built for supermarkets, garment stores and retail shops. Pick a category or scroll through everything."
@@ -448,6 +448,20 @@ export default function ProductView({ product, category, related, details, waNum
               <p className="mt-4 max-w-full text-base md:text-[20px] leading-relaxed text-navy/75">
                 {product.desc}
               </p>
+
+              {product.link && (
+                <p className="mt-4 text-base text-navy/75">
+                  See more{" "}
+                  <Link href={product.link[0]} className="font-semibold text-brand hover:underline">
+                    {product.link[1]}
+                  </Link>{" "}
+                  or{" "}
+                  <Link href="/contact" className="font-semibold text-brand hover:underline">
+                    request display rack details
+                  </Link>
+                  .
+                </p>
+              )}
 
               <div className="mt-2 md:mt-8 space-y-6 border-t border-slate-200/70 pt-2 md:pt-6">
                 {/* <div>

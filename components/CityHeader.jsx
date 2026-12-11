@@ -80,7 +80,7 @@ export default function CityHeader({
       <section className="relative flex min-h-[560px] flex-col overflow-hidden bg-gradient-to-br from-white via-[#eef3fb] to-[#e3ebf8] pt-[84px] sm:min-h-[620px] md:min-h-[680px] lg:block lg:min-h-0">
         {/* Mobile / tablet background image */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden lg:hidden">
-          <MediaSlot src={image} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+          <MediaSlot src={image} alt="Range of steel retail display racks for different shop categories" className="absolute inset-0 h-full w-full object-cover object-center" />
           {/* Light wash so the dark text stays readable */}
           <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/75 to-white/10 md:via-white/65 md:to-transparent" />
         </div>
@@ -95,8 +95,7 @@ export default function CityHeader({
         {/* Left illustration */}
         <img
           src={LEFT_ART}
-          alt=""
-          aria-hidden="true"
+          alt="Arya Insulation retail display rack and shop shelving showcase"
           className="pointer-events-none absolute left-0 top-0 hidden h-full w-[7.5%] object-cover object-left lg:block"
           style={{
             WebkitMaskImage: "linear-gradient(to right, #000 55%, transparent)",

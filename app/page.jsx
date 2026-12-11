@@ -13,10 +13,18 @@ import DelhiRackPriceSection from "@/components/DelhiRackPriceSection";
 
 export const metadata = {
   title: "Display Steel Rack Manufacturer in India | Arya Insulation",
-  description: "Display steel rack manufacturer with an in-house unit in Delhi. Powder-coated racks for supermarket, garment, medical and mobile shops. Pan-India supply.",
-  alternates: {
-    canonical: "/",
+  description: "Find display steel racks for grocery, supermarket, medical, garment and mobile shops. Arya Insulation makes in Delhi and supplies retailers across India.",
+  keywords: "display steel rack manufacturer",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Display Steel Rack Manufacturer in India | Arya Insulation",
+    description: "Find display steel racks for grocery, supermarket, medical, garment and mobile shops. Arya Insulation makes in Delhi and supplies retailers across India.",
+    url: "/",
+    siteName: "Arya Insulation",
+    type: "website",
+    images: [{ url: "/products_banner_.webp", alt: "Range of steel retail display racks for different shop categories" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 const homePageSchema = {

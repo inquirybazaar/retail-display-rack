@@ -5,8 +5,19 @@ const EMAIL = "aryaindustry36@gmail.com";
 const CITY = "New Delhi";
 
 export const metadata = {
-  title: `Terms & Conditions | Arya Insulation Pvt. Ltd`,
-  description: `Terms and conditions for using the Arya Insulation Pvt. Ltd. website, requesting quotes and ordering display steel racks from our Delhi unit`,
+  title: "Terms & Conditions | Arya Insulation Pvt Ltd",
+  description: "Read Arya Insulation's website terms for display rack enquiries, quotations and orders. Review the conditions before submitting a request or purchase.",
+  keywords: "Arya Insulation terms and conditions",
+  alternates: { canonical: "/terms-and-conditions" },
+  openGraph: {
+    title: "Terms & Conditions | Arya Insulation Pvt Ltd",
+    description: "Read Arya Insulation's website terms for display rack enquiries, quotations and orders. Review the conditions before submitting a request or purchase.",
+    url: "/terms-and-conditions",
+    siteName: "Arya Insulation",
+    type: "website",
+    images: [{ url: "/products_banner_.webp", alt: "Range of steel retail display racks for different shop categories" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const sections = [
@@ -56,7 +67,7 @@ export default function TermsPage() {
   return (
     <main className="bg-slate-50 text-slate-700">
    <BgHeader
-    title="Terms & Conditions"
+    title="Terms and Conditions"
     eyebrow="These terms govern your access to and use of Arya Insulation services."
     accent="#f97316"
     text="While using the website, you agree to be bound by these terms."

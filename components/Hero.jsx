@@ -58,7 +58,7 @@ export default function Hero() {
       <div className="absolute inset-0 lg:hidden" aria-hidden="true">
         <Image
           src={heroSrc}
-          alt=""
+          alt="Arya Insulation display rack solutions for shops and supermarkets"
           fill
           priority
           sizes={HERO_SIZES}
@@ -73,8 +73,7 @@ export default function Hero() {
       />
       <img
         src={LEFT_ART}
-        alt=""
-        aria-hidden="true"
+        alt="Arya Insulation retail display rack and shop shelving showcase"
         className="pointer-events-none absolute left-0 top-0 hidden h-full w-[7.5%] object-cover object-left lg:block"
         style={{
           WebkitMaskImage: "linear-gradient(to right, #000 55%, transparent)",
@@ -96,7 +95,7 @@ export default function Hero() {
             <div className="relative h-full w-full">
               <Image
                 src={heroSrc}
-                alt="Hero image"
+                alt="Arya Insulation display rack solutions for shops and supermarkets"
                 fill
                 priority
                 sizes={HERO_SIZES}
@@ -120,9 +119,8 @@ export default function Hero() {
           <h1
             className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[48px] lg:text-[58px] lg:leading-[1.1]"
           >
-            Retail Display Racks <br className="hidden lg:block" />
-            for a More <span className="text-brand">Organized</span> <br className="hidden lg:block" />
-            &amp; <span className="text-brand">Productive</span> Space
+            Display Steel <span className="text-brand">Racks</span> <br className="hidden lg:block" />
+            for <span className="text-brand">Retail</span> Stores
           </h1>
 
           <p className="mt-4 text-[16px] font-bold sm:mt-6 sm:text-[17px]">
