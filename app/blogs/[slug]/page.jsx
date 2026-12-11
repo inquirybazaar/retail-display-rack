@@ -5,22 +5,19 @@ import { getBlog, thumb } from "@/data/blogs"
 
 export const revalidate = 60
 
-// Meta title, description, keyword, H1 and image alt for the blogs listed in the SEO audit sheet.
-// imageAlt follows the sheet by image file (…358911739….webp = "trends", …032441139….png = "designs").
+// Meta title, description, keyword and image alt for the blogs listed in the SEO audit sheet
 const seo = {
   "best-supermarket-display-rack-designs-for-grocery-stores": {
     title: "Supermarket Rack Design Ideas for Grocery Stores, Delhi",
     description: "Read about supermarket display rack designs for grocery stores, including aisle planning, shelf layout and product placement tips for retailers today.",
     keywords: "supermarket rack design ideas for grocery stores",
-    h1: "Supermarket Rack Design Ideas for Grocery Stores",
-    imageAlt: "Modern supermarket display rack trends for retail stores",
+    imageAlt: "Supermarket display rack designs for grocery store layouts",
   },
   "latest-trends-in-supermarket-display-racks-for-modern-retail-stores": {
     title: "Supermarket Display Rack Trends for Modern Stores, Delhi",
     description: "Explore new trends in supermarket display racks for modern stores. Review product placement, shelf planning and layout ideas from Arya Insulation today.",
     keywords: "supermarket display rack trends for modern stores",
-    h1: "Supermarket Display Rack Trends for Modern Stores",
-    imageAlt: "Supermarket display rack designs for grocery store layouts",
+    imageAlt: "Modern supermarket display rack trends for retail stores",
   },
 }
 
