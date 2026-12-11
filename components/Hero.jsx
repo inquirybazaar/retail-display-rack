@@ -58,7 +58,7 @@ export default function Hero() {
       <div className="absolute inset-0 lg:hidden" aria-hidden="true">
         <Image
           src={heroSrc}
-          alt=""
+          alt="Arya Insulation display rack solutions for shops and supermarkets"
           fill
           priority
           sizes={HERO_SIZES}
@@ -73,8 +73,7 @@ export default function Hero() {
       />
       <img
         src={LEFT_ART}
-        alt=""
-        aria-hidden="true"
+        alt="Arya Insulation retail display rack and shop shelving showcase"
         className="pointer-events-none absolute left-0 top-0 hidden h-full w-[7.5%] object-cover object-left lg:block"
         style={{
           WebkitMaskImage: "linear-gradient(to right, #000 55%, transparent)",
@@ -96,7 +95,7 @@ export default function Hero() {
             <div className="relative h-full w-full">
               <Image
                 src={heroSrc}
-                alt="Hero image"
+                alt="Arya Insulation display rack solutions for shops and supermarkets"
                 fill
                 priority
                 sizes={HERO_SIZES}

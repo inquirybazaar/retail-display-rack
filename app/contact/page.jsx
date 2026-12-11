@@ -5,9 +5,19 @@ import Map from "@/components/Map";
 
 
 export const metadata = {
-  title: "Display Steel Rack Price & Free Quote | Arya Insulation",
-  description:
-    "Call or WhatsApp +91 85879 01795 for display steel rack prices and a free quote. Factory in Najafgarh, Delhi. Typical delivery in 7 to 10 days, across India.",
+  title: "Display Rack Price & Quote | Arya Insulation, New Delhi",
+  description: "Contact Arya Insulation in Delhi for display steel rack prices and a quote. Call or WhatsApp +91 85879 01795 to share your store and product requirements.",
+  keywords: "display rack price and quote",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Display Rack Price & Quote | Arya Insulation, New Delhi",
+    description: "Contact Arya Insulation in Delhi for display steel rack prices and a quote. Call or WhatsApp +91 85879 01795 to share your store and product requirements.",
+    url: "/contact",
+    siteName: "Arya Insulation",
+    type: "website",
+    images: [{ url: "/products_banner_.webp", alt: "Range of steel retail display racks for different shop categories" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function Contact() {

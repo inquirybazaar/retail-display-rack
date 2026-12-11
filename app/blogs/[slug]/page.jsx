@@ -5,16 +5,38 @@ import { getBlog, thumb } from "@/data/blogs"
 
 export const revalidate = 60
 
+// Meta title, description, keyword and image alt for the blogs listed in the SEO audit sheet
+const seo = {
+  "best-supermarket-display-rack-designs-for-grocery-stores": {
+    title: "Supermarket Rack Design Ideas for Grocery Stores, Delhi",
+    description: "Read about supermarket display rack designs for grocery stores, including aisle planning, shelf layout and product placement tips for retailers today.",
+    keywords: "supermarket rack design ideas for grocery stores",
+    imageAlt: "Supermarket display rack designs for grocery store layouts",
+  },
+  "latest-trends-in-supermarket-display-racks-for-modern-retail-stores": {
+    title: "Supermarket Display Rack Trends for Modern Stores, Delhi",
+    description: "Explore new trends in supermarket display racks for modern stores. Review product placement, shelf planning and layout ideas from Arya Insulation today.",
+    keywords: "supermarket display rack trends for modern stores",
+    imageAlt: "Modern supermarket display rack trends for retail stores",
+  },
+}
+
 const plainText = (html = "") => html.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim()
 
 export async function generateMetadata({ params }) {
   const { slug } = await params
   const blog = await getBlog(slug)
   if (!blog) return {}
+  const page = seo[slug]
+  const title = page?.title || blog.metaTitle || `${blog.title} | Arya Display Rack`
+  const description = page?.description || blog.metaDescription || plainText(blog.content).slice(0, 160)
   return {
-    title: blog.metaTitle || `${blog.title} | Arya Display Rack`,
-    description: blog.metaDescription || plainText(blog.content).slice(0, 160),
-    openGraph: { images: [blog.image] },
+    title,
+    description,
+    ...(page && { keywords: page.keywords }),
+    alternates: { canonical: `/blogs/${slug}` },
+    openGraph: { title, description, url: `/blogs/${slug}`, type: "article", images: [blog.image] },
+    twitter: { card: "summary_large_image" },
   }
 }
 
@@ -22,6 +44,7 @@ export default async function BlogDetailPage({ params }) {
   const { slug } = await params
   const blog = await getBlog(slug)
   if (!blog) notFound()
+  const imageAlt = seo[slug]?.imageAlt || blog.title
 
   const date = new Date(blog.date).toLocaleDateString("en-IN", {
     day: "numeric", month: "long", year: "numeric", timeZone: "UTC",
@@ -34,8 +57,7 @@ export default async function BlogDetailPage({ params }) {
       <section className="relative isolate flex min-h-[420px] items-end justify-center overflow-hidden bg-navy px-6 pb-32 pt-36 text-center text-white sm:min-h-[460px] sm:pt-40">
         <img
           src={thumb(blog.image, 1600)}
-          alt=""
-          aria-hidden="true"
+          alt={imageAlt}
           fetchPriority="high"
           className="absolute inset-0 -z-[2] h-full w-full object-cover object-center"
         />
@@ -70,7 +92,7 @@ export default async function BlogDetailPage({ params }) {
             <div className="md:sticky md:top-28 md:self-start">
               <img
                 src={thumb(blog.image, 900)}
-                alt={blog.title}
+                alt={imageAlt}
                 className="w-full rounded-2xl object-cover shadow-[0_10px_30px_rgba(15,40,90,0.15)] md:max-h-[calc(100svh-8rem)]"
               />
             </div>

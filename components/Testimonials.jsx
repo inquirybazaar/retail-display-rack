@@ -211,7 +211,7 @@ function ReviewCard({ item, index, active }) {
       <motion.img
         loading="lazy"
         src={item.image}
-        alt=""
+        alt={item.imageAlt || ""}
         draggable={false}
         initial={false}
         animate={{ scale: depth === 0 ? 1 : 1.15 }}

@@ -6,9 +6,19 @@ import BgHeader from "@/components/BgHeader";
 import CTABanner from "@/components/CTABanner";
 
 export const metadata = {
-  title: "Display Steel Racks for Every Shop | Arya Insulation",
-  description:
-    "100 display steel racks for supermarket, grocery, fruit and vegetable, garment, shoe, medical, mobile and bakery shops. Custom sizes. Get a quote today.",
+  title: "Display Steel Racks for Every Shop | Arya Insulation, New Delhi",
+  description: "Browse display steel racks for grocery, medical, mobile, garment and other retail shops. Compare options by Arya Insulation in Delhi for your store. Today.",
+  keywords: "display steel racks",
+  alternates: { canonical: "/products" },
+  openGraph: {
+    title: "Display Steel Racks for Every Shop | Arya Insulation, New Delhi",
+    description: "Browse display steel racks for grocery, medical, mobile, garment and other retail shops. Compare options by Arya Insulation in Delhi for your store. Today.",
+    url: "/products",
+    siteName: "Arya Insulation",
+    type: "website",
+    images: [{ url: "/products_banner_.webp", alt: "Range of steel retail display racks for different shop categories" }],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 function Arrow({ className = "" }) {
