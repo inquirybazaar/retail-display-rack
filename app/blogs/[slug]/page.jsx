@@ -81,7 +81,7 @@ export default async function BlogDetailPage({ params }) {
             </span>
           </p>
           <h1 className="mt-4 text-[length:clamp(1.9rem,5vw,3.4rem)] font-extrabold leading-[1.12] text-white">
-            {blog.title}
+            {seo[slug]?.h1 || blog.title}
           </h1>
         </div>
       </section>
@@ -97,7 +97,22 @@ export default async function BlogDetailPage({ params }) {
               />
             </div>
 
-            <div className="blog-content min-w-0" dangerouslySetInnerHTML={{ __html: blog.content }} />
+            <div className="min-w-0">
+              <div className="blog-content" dangerouslySetInnerHTML={{ __html: blog.content }} />
+              {seo[slug] && (
+                <p className="mt-8 text-base text-slate-700">
+                  Explore our{" "}
+                  <Link href="/supermarket-retail-display-racks" className="font-semibold text-brand hover:underline">
+                    supermarket display rack options
+                  </Link>{" "}
+                  or{" "}
+                  <Link href="/products" className="font-semibold text-brand hover:underline">
+                    browse display steel rack products
+                  </Link>
+                  .
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 pt-6">

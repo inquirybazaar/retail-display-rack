@@ -51,7 +51,7 @@ export default function ProductsPage() {
     // overflow-x-clip stops any stray wide element from causing sideways scroll on phones
     <main className="overflow-x-clip">
       <BgHeader
-        title="Products"
+        title="Display Steel Racks for Every Shop"
         eyebrow="Let Us Know your Query"
         accent="#f97316"
         text="Display racks, counters, trolleys and baskets built for supermarkets, garment stores and retail shops. Pick a category or scroll through everything."

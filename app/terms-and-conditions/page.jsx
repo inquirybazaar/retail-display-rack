@@ -67,7 +67,7 @@ export default function TermsPage() {
   return (
     <main className="bg-slate-50 text-slate-700">
    <BgHeader
-    title="Terms & Conditions"
+    title="Terms and Conditions"
     eyebrow="These terms govern your access to and use of Arya Insulation services."
     accent="#f97316"
     text="While using the website, you agree to be bound by these terms."

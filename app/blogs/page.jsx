@@ -24,7 +24,7 @@ export default function Blogs() {
   return (
     <main>
      <BgHeader
-          title="Blogs"
+          title="Retail Display Rack Guides and Store Tips"
           eyebrow="Latest Blogs"
         accent="#f9c32f"
           text="Insights That Shape Smarter, Better and Efficient Construction"

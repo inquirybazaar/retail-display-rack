@@ -24,7 +24,7 @@ export default function Contact() {
   return (
     <main>
  <BgHeader
-  title="Contact Us"
+  title="Contact Arya Insulation"
   eyebrow="Know more about us"
   accent="#f97316"
   text="Display racks, counters, trolleys and baskets built for supermarkets, garment stores and retail shops. Pick a category or scroll through everything."

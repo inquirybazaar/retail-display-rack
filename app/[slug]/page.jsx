@@ -155,7 +155,8 @@ export function generateMetadata({ params }) {
 
 export default function SlugPage({ params }) {
   const { product, category } = find(params.slug);
-  if (product) return <ProductDetail product={product} />;
-  if (category) return <Category category={category} />;
+  const h1 = seo[params.slug]?.h1;
+  if (product) return <ProductDetail product={product} h1={h1} link={seo[params.slug]?.link} />;
+  if (category) return <Category category={category} h1={h1} />;
   notFound();
 }

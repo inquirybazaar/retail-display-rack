@@ -119,9 +119,8 @@ export default function Hero() {
           <h1
             className="mt-4 text-[32px] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[48px] lg:text-[58px] lg:leading-[1.1]"
           >
-            Retail Display Racks <br className="hidden lg:block" />
-            for a More <span className="text-brand">Organized</span> <br className="hidden lg:block" />
-            &amp; <span className="text-brand">Productive</span> Space
+            Display Steel <span className="text-brand">Racks</span> <br className="hidden lg:block" />
+            for <span className="text-brand">Retail</span> Stores
           </h1>
 
           <p className="mt-4 text-[16px] font-bold sm:mt-6 sm:text-[17px]">
