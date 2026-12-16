@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Ruler } from "lucide-react";
 import { range } from "@/data/indiaPage";
 import Heading from "./Heading";
 
@@ -12,7 +12,25 @@ export default function RangeViewer() {
   return (
     <section className="bg-white py-14 lg:py-20">
       <div className="section-pad">
-        <Heading title={range.title} paragraphs={range.paragraphs} />
+        {/* Same columns as the list and image below, so the edges line up */}
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-10">
+          <div>
+            <Heading title={range.title} paragraphs={range.paragraphs} />
+          </div>
+
+          <aside className="rounded-[32px] bg-navy p-8 text-white lg:p-10">
+            <Ruler aria-hidden="true" className="h-8 w-8 text-brand" />
+            <h3 className="mt-4 text-2xl font-extrabold leading-snug text-white">
+              Need racks to fit your shop space?
+            </h3>
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/80">
+              Tell us your space and the products you want to display, and ask for a customised quotation.
+            </p>
+            <a href="#contact" className="btn-orange mt-6 !py-3">
+              Get a Quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </a>
+          </aside>
+        </div>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
           <ul className="divide-y divide-navy/10 border-y border-navy/10">
@@ -21,7 +39,7 @@ export default function RangeViewer() {
                 key={item.slug}
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
-                className={`border-l-4 py-6 pl-5 transition-colors ${i === active ? "lg:border-l-brand lg:bg-steel-100/50" : ""} border-l-transparent`}
+                className={`border-l-4 border-l-transparent py-6 pl-5 transition-colors ${i === active ? "lg:border-l-brand lg:bg-steel-100/50" : ""}`}
               >
                 <h3 className="text-xl font-extrabold sm:text-2xl">
                   <Link href={`/${item.slug}`} className="inline-flex items-start gap-2 hover:text-brand">

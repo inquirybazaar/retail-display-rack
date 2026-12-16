@@ -163,8 +163,6 @@ export const reviews = {
   paragraphs: [
     "Customer feedback provides useful insights into product quality, communication and the overall buying experience.",
     "Arya Insulation's website features customer testimonials for supermarket display racks, grocery store racks and wall display racks from customers in New Delhi, Tripura, West Bengal and Maharashtra.",
-    "These testimonials highlight customer experiences with our products and services.",
-    "Explore the customer reviews on our website to learn more about their experience with Arya Insulation.",
   ],
 };
 
