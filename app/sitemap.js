@@ -8,6 +8,7 @@ const staticPages = [
   "/about",
   "/blogs",
   "/contact",
+  "/display-steel-rack-manufacturer-india",
   "/gallery",
   "/privacy-policy",
   "/products",

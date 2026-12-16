@@ -55,7 +55,7 @@ export default function DelhiRackPriceSection() {
   ].slice(0, cardVisibility.length);
 
   return (
-    <section className="relative isolate min-h-[860px] w-full overflow-hidden bg-[#f7faff] font-sans">
+    <section id="price" className="relative isolate min-h-[860px] w-full overflow-hidden bg-[#f7faff] font-sans">
 
       {/* BACKGROUND IMAGE */}
       <div
