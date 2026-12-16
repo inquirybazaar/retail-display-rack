@@ -1,4 +1,3 @@
-import Map from "@/components/Map"
 import BlogPage from "@/components/BlogPage"
 import BgHeader from "@/components/BgHeader"
 
@@ -31,8 +30,6 @@ export default function Blogs() {
           backgroundImage="/products_banner_.webp"
         />
       <BlogPage/>
-
-     
     </main>
   )
 }
