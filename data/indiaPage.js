@@ -94,7 +94,6 @@ export const solutions = {
   title: "Display Rack Solutions for Every Type of Retail Store",
   paragraphs: [
     "A successful retail display arrangement should match the products being sold and the way customers interact with them.",
-    "Arya Insulation develops shelving and display solutions for different business formats.",
   ],
   items: [
     { name: "Supermarkets and Grocery Stores", image: "/images/industries/store_display_racks.webp", text: "Use wall racks, centre gondolas and specialised product displays to create organised grocery aisles and separate merchandise sections." },
