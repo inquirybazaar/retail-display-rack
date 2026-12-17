@@ -12,7 +12,7 @@ const staticPages = [
   "/gallery",
   "/privacy-policy",
   "/products",
-  "/retail-display-in-delhi",
+  "/display-steel-rack-manufacturer-in-delhi",
   "/retail-display-in-gurgaon",
   "/retail-display-in-noida",
   "/terms-and-conditions",

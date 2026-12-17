@@ -23,7 +23,6 @@ export default function ClosingPitch() {
 
           {/* Contact actions */}
           <div className="relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-black/20 from-35% to-orange-600 p-8 text-center sm:p-10">
-            {/* soft rings behind the phone icon */}
             <span aria-hidden="true" className="absolute -right-20 -top-20 h-64 w-64 rounded-full border-[36px] border-white/10" />
             <span aria-hidden="true" className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full border-[36px] border-black/10" />
 

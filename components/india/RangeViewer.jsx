@@ -54,7 +54,7 @@ export default function RangeViewer() {
           </ul>
 
           <div className="hidden lg:block">
-            <div className="sticky top-28 rounded-[32px] bg-soft p-10">
+            <div className="sticky top-28 rounded-[32px] bg-soft">
               <img src={range.items[active].image} alt="" className="aspect-square w-full rounded-2xl bg-white object-contain p-6" />
             </div>
           </div>

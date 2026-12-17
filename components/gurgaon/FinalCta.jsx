@@ -3,7 +3,7 @@
 import { handleCallClick } from "@/lib/track";
 
 const cities = [
-  ["Delhi", "/retail-display-in-delhi"],
+  ["Delhi", "/display-steel-rack-manufacturer-in-delhi"],
   ["Noida", "/retail-display-in-noida"],
 ];
 
