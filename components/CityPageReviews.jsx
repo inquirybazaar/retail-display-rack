@@ -1,17 +1,5 @@
 import { ArrowRight, MapPin, Quote, Star } from "lucide-react";
 
-const featured = {
-  quote: "Thank you Arya Display Rack, good behaviour and best material.",
-  name: "Vineet Mishra",
-  product: "Supermarket Display Rack",
-  place: "New Delhi",
-};
-
-const ratings = [
-  { name: "Sanjib Debbarma", product: "Supermarket Display Rack", place: "Sonamura, Tripura" },
-  { name: "Sudip Chowdhury", product: "Grocery Store Rack", place: "Bardhaman, West Bengal" },
-  { name: "Santosh", product: "Wall Display Racks", place: "Talegaon Dabhade, Maharashtra" },
-];
 
 // Gold stars clipped to the score, over a grey row
 function Stars({ value, className = "h-5 w-5" }) {
@@ -39,26 +27,27 @@ function Avatar({ name }) {
   );
 }
 
-export default function CityPageReviews() {
+export default function CityPageReviews({ id, featured, ratings, title = "What Our Customers Say", intro, showScore = true }) {
   return (
-    <section id="delhi-reviews" className="border-b border-gray-200 bg-slate-50">
+    <section id={id} className="border-b border-gray-200 bg-slate-50">
       <div className="section-pad py-14 lg:py-24">
         {/* Header and overall score */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="text-sm font-bold uppercase tracking-[0.18em] text-orange-600">Customer reviews</span>
             <h2 className="mt-3 text-[clamp(28px,3.4vw,44px)] font-extrabold leading-tight text-navy">
-              What Our Customers Say
+              {title}
             </h2>
+            {intro && <p className="mt-3 max-w-[68ch] text-gray-600">{intro}</p>}
           </div>
 
-          <div className="flex items-center gap-4 self-start rounded-2xl bg-white px-6 py-4 shadow-md lg:self-auto">
+          {showScore && <div className="flex items-center gap-4 self-start rounded-2xl bg-white px-6 py-4 shadow-md lg:self-auto">
             <p className="text-5xl font-extrabold leading-none text-navy">4.5</p>
             <div>
               <Stars value={4.5} />
               <p className="mt-1 text-sm text-gray-600">From 72 users</p>
             </div>
-          </div>
+          </div>}
         </div>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-2">
@@ -72,7 +61,7 @@ export default function CityPageReviews() {
               <Avatar name={featured.name} />
               <div>
                 <p className="font-bold text-white">{featured.name}</p>
-                <p className="text-sm text-white/70">{featured.product} · {featured.place}</p>
+                <p className="text-sm text-white/70">{[featured.product, featured.place].filter(Boolean).join(" · ")}</p>
               </div>
             </figcaption>
           </figure>
@@ -92,8 +81,8 @@ export default function CityPageReviews() {
                   </div>
                 </div>
                 <div className="sm:text-right">
-                  <Stars value={5} className="h-4 w-4" />
-                  <p className="mt-1 text-sm font-medium text-navy">{r.product}</p>
+                  <Stars value={r.stars ?? 5} className="h-4 w-4" />
+                  <p className="mt-1 text-sm font-medium text-navy">{r.text ?? r.product}</p>
                 </div>
               </li>
             ))}
@@ -101,14 +90,14 @@ export default function CityPageReviews() {
         </div>
 
         <div className="mt-8 text-center">
-          <a
+          {showScore && <a
             href="https://www.aryadisplayrack.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-navy px-7 py-3 font-semibold text-navy transition-colors hover:bg-navy hover:text-white"
           >
             Visit our company website <ArrowRight aria-hidden="true" className="h-4 w-4" />
-          </a>
+          </a>}
         </div>
       </div>
     </section>

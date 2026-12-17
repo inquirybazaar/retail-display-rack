@@ -8,7 +8,8 @@ import WhyPanel from '@/components/noida/WhyPanel'
 import StoreMosaic from '@/components/noida/StoreMosaic'
 import StepRail from '@/components/noida/StepRail'
 import SectorGrid from '@/components/noida/SectorGrid'
-import Reviews from '@/components/noida/Reviews'
+import Reviews from '@/components/CityPageReviews'
+import { cityReviews } from '@/data/cityReviews'
 import ContactSplit from '@/components/noida/ContactSplit'
 import FAQ from '@/components/FAQ'
 
@@ -66,7 +67,7 @@ export default function Noida() {
       <StoreMosaic />
       <StepRail />
       <SectorGrid />
-      <Reviews />
+      <Reviews id="noida-reviews" {...cityReviews.noida} />
       <FAQ items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
       <ContactSplit />
     </>

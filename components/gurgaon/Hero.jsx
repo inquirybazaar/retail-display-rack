@@ -5,10 +5,10 @@ import axios from "axios";
 import { handleWhatsappClick } from "@/lib/track";
 
 const points = [
-  "Free site visit and store layout",
-  "Matte black, white or wood-finish displays",
-  "Night or early-morning fitting for mall stores",
-  "1-year warranty and GST invoice",
+  "Customised rack sizes and shelf counts",
+  "In-house manufacturing",
+  "Quality-tested products",
+  "Pan-India supply",
 ];
 
 const storeTypes = [
@@ -149,7 +149,7 @@ Requirement: ${type}
 Sector / mall: ${sector || "N/A"}
 Store size: ${sizeText}
 
-I would like a free layout and quote.
+I would like a quotation.
 
 Contact: ${phone}`;
 
@@ -186,19 +186,15 @@ Contact: ${phone}`;
             Serving Gurugram (Gurgaon), Sohna &amp; Manesar
           </span>
 
-          <h1 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.08] tracking-tight text-navy">
-            Retail Display Rack Manufacturer in Gurugram (Gurgaon)
-          </h1>
+          <h2 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.08] tracking-tight text-navy">
+            Get Custom Display Racks for Your Store
+          </h2>
 
           <p className="text-lg font-medium leading-relaxed text-slate-700 sm:text-xl">
-            Premium-finish retail display racks for mall stores, brand showrooms and boutiques, made in our own
-            factory and fitted by our own team.
+            Looking for a reliable display steel rack manufacturer in Gurgaon? Arya Insulation manufactures steel display racks for supermarkets, grocery stores, garment shops, pharmacies, electronics outlets and showrooms.
           </p>
-
           <p className="max-w-2xl text-base text-slate-600">
-            From Galleria Market and the malls along MG Road to the new high streets on Golf Course Extension Road
-            and Dwarka Expressway, Arya Insulation plans, makes and installs retail display racks for Gurugram
-            stores. Book a free site visit and get a layout with a fixed quote within 24 hours.
+            We offer different rack designs to help businesses organise merchandise and make better use of their retail space.
           </p>
 
           <ul className="grid gap-x-5 gap-y-2.5 text-[15.5px] text-slate-700 sm:grid-cols-2">
@@ -212,7 +208,7 @@ Contact: ${phone}`;
             ))}
           </ul>
 
-          <span className="text-sm text-slate-500">Rated 4.5/5 from 72 users · Manufacturing since 2011</span>
+          <span className="text-sm text-slate-500">Manufacturing since 2011</span>
         </div>
 
         {/* Right: quote form */}
@@ -225,7 +221,7 @@ Contact: ${phone}`;
               </svg>
               <h2 className="text-[22px] font-extrabold text-navy">Thank You!</h2>
               <p className="text-sm text-slate-600">
-                Your enquiry has been received. Our team will call you back within 24 hours.
+                Your enquiry has been received. Our team will contact you.
               </p>
               <a
                 href={whatsappUrl}

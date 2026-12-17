@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      { source: "/retail-display-in-gurgaon", destination: "/display-steel-rack-manufacturer-in-gurgaon", permanent: true },
       { source: "/retail-display-in-noida", destination: "/display-steel-rack-manufacturer-in-noida", permanent: true },{ source: "/retail-display-in-delhi", destination: "/display-steel-rack-manufacturer-in-delhi", permanent: true }];
   },
   async headers() {

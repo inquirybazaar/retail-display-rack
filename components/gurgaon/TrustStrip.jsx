@@ -1,8 +1,8 @@
 const items = [
   ["2011", "Manufacturing since"],
-  ["4.5/5", "Rating from 72 users"],
+  ["10", "Rack categories"],
+  ["4", "Steps from enquiry to delivery"],
   ["7–10 days", "Typical delivery"],
-  ["1-year", "Warranty on structure"],
 ];
 
 export default function TrustStrip() {

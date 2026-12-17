@@ -2,6 +2,7 @@ import CityHeader from '@/components/CityHeader'
 import FAQ from "@/components/FAQ";
 import HeroLeadForm from '@/components/delhi/HeroLeadForm'
 import Reviews from '@/components/CityPageReviews'
+import { cityReviews } from '@/data/cityReviews'
 import Stats from '@/components/delhi/Stats'
 import ShelfRange from '@/components/delhi/ShelfRange'
 import FactoryPlate from '@/components/delhi/FactoryPlate'
@@ -72,7 +73,7 @@ export default function Delhi() {
       <StoreSelector />
       <StackedSteps />
       <AreaBoard />
-      <Reviews />
+      <Reviews id="delhi-reviews" {...cityReviews.delhi} />
        <FAQ items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
       <TagCta />
     </>

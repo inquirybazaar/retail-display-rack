@@ -16,6 +16,7 @@ export default function FAQ({ items = faqs, title, intro }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
+          className="lg:sticky lg:top-28 lg:self-start"
         >
           <span className="eyebrow">
             <span className="h-[2px] w-5 bg-brand" /> FAQ
