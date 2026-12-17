@@ -5,7 +5,7 @@ export const metadata = {
   description:
     "Arya Insulation supplies custom steel display racks in Noida for supermarkets, grocery stores, showrooms and retail shops. Explore durable rack solutions.",
   keywords: ["Display Steel Rack Manufacturer in Noida"],
-  alternates: { canonical: "/display-steel-rack-manufacturer-in-noida/" },
+  alternates: { canonical: "/display-steel-rack-manufacturer-in-noida" },
 };
 
 export default function page() {
