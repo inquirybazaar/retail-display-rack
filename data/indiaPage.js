@@ -85,7 +85,6 @@ export const why = {
     ["100+ Display Products", "Our website features a range of more than 100 display products covering different retail applications, product categories and commercial requirements."],
     ["Quality-Tested Products", "We focus on material quality, fabrication, surface finishing, strength and rust-resistance testing to maintain consistent product standards."],
     ["Customisable Designs", "Every retail space has different dimensions and merchandise requirements. We discuss custom rack sizes, shelf counts, materials and finishing according to the intended application."],
-    ["In-House Manufacturing", "Our own manufacturing unit includes punching, bending, welding and powder-coating facilities, allowing us to manage important stages of the production process."],
     ["Competitive Pricing", "Our quotation process considers the selected rack model, dimensions, materials, finishing, accessories and order quantities to provide project-specific pricing."],
     ["Pan-India Supply", "We dispatch display racks by road across India. Delivery feasibility, freight and timelines are confirmed according to the destination and order."],
   ],

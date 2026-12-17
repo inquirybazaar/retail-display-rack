@@ -177,7 +177,6 @@ function ReviewCard({ item, index, active }) {
     .join("")
     .slice(0, 2);
 
-  const fade = "linear-gradient(to top left, black 25%, transparent 78%)";
 
   return (
     <motion.article

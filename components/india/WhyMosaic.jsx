@@ -1,5 +1,6 @@
 import { why } from "@/data/indiaPage";
 import Heading from "./Heading";
+import { ArrowUpRight } from "lucide-react";
 
 // one entry per reason: desktop column span and colour
 const cells = [
@@ -59,14 +60,59 @@ export default function WhyMosaic() {
           </div>
         </div>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-12">
-          {why.items.map(([title, text], i) => (
-            <article key={title} className={`flex min-h-[200px] flex-col justify-between gap-6 rounded-[28px] p-7 sm:last:col-span-2 ${cells[i]}`}>
-              <h3 className="text-[clamp(21px,2vw,30px)] font-extrabold leading-tight">{title}</h3>
-              <p className="max-w-xl text-[15px] leading-relaxed opacity-85">{text}</p>
-            </article>
-          ))}
-        </div>
+
+{/* WHY CHOOSE US - SIMPLE GRID */}
+<div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+  {why.items.map(([title, text], i) => (
+    <article
+      key={title}
+      className="group relative flex min-h-[210px] flex-col justify-between overflow-hidden rounded-2xl border border-navy/10 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-brand/40 hover:shadow-lg hover:shadow-navy/5"
+    >
+      {/* Number and Accent */}
+      <div className="flex items-center justify-between">
+        <span className="text-sm font-extrabold tracking-widest text-brand">
+          {String(i + 1).padStart(2, "0")}
+        </span>
+
+        <span className="h-2 w-2 rounded-full bg-orange-400 transition-transform duration-300 group-hover:scale-150" />
+      </div>
+
+      {/* Content */}
+      <div className="mt-10">
+        <h3 className="text-xl font-extrabold leading-snug text-navy">
+          {title}
+        </h3>
+
+        <p className="mt-3 text-[14px] leading-7 text-gray-600">
+          {text}
+        </p>
+      </div>
+
+      {/* Bottom Accent */}
+      <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-brand transition-all duration-500 group-hover:w-full" />
+    </article>
+  ))}
+
+</div>
+<div className="mt-10 flex flex-col items-center justify-center gap-4 rounded-2xl bg-navy px-6 py-8 text-center sm:flex-row sm:justify-between sm:px-10">
+  <div>
+    <h3 className="text-xl font-extrabold text-white sm:text-2xl">
+      Looking for the Right Storage Solution?
+    </h3>
+    <p className="mt-2 text-sm text-white/75">
+      Share your requirements and get a customised quotation from our team.
+    </p>
+  </div>
+
+  <a
+    href="#ghaziabad-quote"
+    className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-500"
+  >
+    Get a Quote
+    <ArrowUpRight size={18} />
+  </a>
+</div>
       </div>
     </section>
   );
