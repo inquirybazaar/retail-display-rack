@@ -1,5 +1,5 @@
-import QuoteButton from "@/components/QuoteButton";
 
+import QuoteButton from "@/components/QuoteButton";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { cities } from "@/data/indiaPage";
@@ -9,8 +9,22 @@ export default function NcrDirectory() {
   return (
     <section className="bg-soft py-14 lg:py-20">
       <div className="section-pad">
-        <Heading title={cities.title} paragraphs={cities.paragraphs} />
 
+        {/* HEADING + QUOTE BUTTON */}
+        <div className="grid items-center gap-6 lg:grid-cols-[1fr_auto] lg:gap-12">
+          <div className="max-w-5xl">
+            <Heading
+              title={cities.title}
+              paragraphs={cities.paragraphs}
+            />
+          </div>
+
+          <div className="flex justify-start lg:justify-end">
+            <QuoteButton />
+          </div>
+        </div>
+
+        {/* CITY DIRECTORY */}
         <div className="mt-10 border-t-4 border-navy">
           {cities.items.map((c) => (
             <Link
@@ -55,10 +69,8 @@ export default function NcrDirectory() {
             </Link>
           ))}
         </div>
-      <div className="mt-10 flex justify-center">
-<QuoteButton />
-</div>
-</div>
+
+      </div>
     </section>
   );
 }
