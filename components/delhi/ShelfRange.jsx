@@ -10,13 +10,18 @@ export default function ShelfRange() {
   ];
   return (
     <section className={`${wrap} bg-white`}>
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <h2 className={h2}>Explore Our Display Rack Range</h2>
-          <p className={lead}>Find the right display rack for your retail space. We manufacture different rack styles to suit store layouts, product categories and display requirements.</p>
-        </div>
-        <Link href="/products" className="btn-orange">Explore Our Complete Product Range</Link>
-      </div>
+<div className="flex flex-wrap items-center justify-between gap-6">
+  <div>
+    <h2 className={h2}>Explore Our Display Rack Range</h2>
+    <p className={lead}>
+      Find the right display rack for your retail space. We manufacture different rack styles to suit store layouts, product categories and display requirements.
+    </p>
+  </div>
+  <Link href="/products" className="btn-orange">
+    Explore Our Complete Product Range
+  </Link>
+</div>
+
       <h3 className="mt-10 text-lg font-bold text-navy">Featured Products</h3>
       <ul className="mt-4 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {items.map(([name, src]) => (
