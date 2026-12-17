@@ -459,11 +459,7 @@ function MobileProcessSlider() {
           <button type="button" aria-label="Next step" disabled={activeIndex >= steps.length - 1} onClick={() => swiperRef.current?.slideNext()} className="flex h-11 w-11 items-center justify-center rounded-full bg-brand text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-30"><ChevronRight className="h-5 w-5" /></button>
         </div>
       </div>
-      <style jsx global>{`
-        .process-mobile-swiper .swiper-pagination { bottom: 8px; }
-        .process-mobile-swiper .swiper-pagination-bullet { width: 7px; height: 7px; opacity: 1; background: #cbd5e1; transition: all 0.3s ease; }
-        .process-mobile-swiper .swiper-pagination-bullet-active { width: 24px; border-radius: 10px; background: #f58220; }
-      `}</style>
+   
     </div>
   );
 }

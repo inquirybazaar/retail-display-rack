@@ -20,14 +20,6 @@ const shopTypes = [
   "Other retail shop",
 ];
 
-// [id, label, type, state key]
-const fields = [
-  ["n-name", "Name", "text", "name"],
-  ["n-phone", "Mobile / WhatsApp number", "tel", "phone"],
-  ["n-sector", "Sector / market", "text", "sector"],
-  ["n-date", "Planned opening", "date", "date"],
-];
-
 const initialFormData = { name: "", phone: "", sector: "", date: "", type: "" };
 
 const validateField = (name, value) => {
@@ -176,10 +168,17 @@ function Rack({ type }) {
   );
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Form styling helpers ---------- */
 
-const inputClass =
-  "min-h-[36px] w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 text-base font-normal focus:border-navy focus:outline-none focus-visible:bg-gray-50";
+const boxBase =
+  "h-12 w-full border bg-white px-3 text-base text-navy placeholder:text-gray-400 focus:outline-none focus:ring-2";
+const boxState = (hasError) =>
+  hasError
+    ? "border-red-500 focus:ring-red-200"
+    : "border-gray-300 hover:border-gray-400 focus:border-navy focus:ring-navy/20";
+const labelClass = "flex items-baseline justify-between text-sm font-semibold text-navy";
+const outlineBtn =
+  "flex min-h-[44px] items-center justify-center border-2 border-navy px-3 text-sm font-bold text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy";
 
 export default function Hero() {
   const [formData, setFormData] = useState(initialFormData);
@@ -219,6 +218,17 @@ export default function Hero() {
     if (firstInvalid) document.getElementById(`n-${firstInvalid}`)?.focus();
     return Object.keys(newErrors).length === 0;
   };
+
+  // Props shared by every text input in the details column
+  const inputProps = (key) => ({
+    id: `n-${key}`,
+    name: key,
+    value: formData[key],
+    onChange: handleChange,
+    onBlur: handleBlur,
+    "aria-invalid": !!errors[key],
+    "aria-describedby": errors[key] ? `n-${key}-error` : undefined,
+  });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -287,20 +297,19 @@ Contact: ${phone}`;
     <section id="noida-quote" className="border-b border-gray-200 bg-white">
       <div className="section-pad py-6 sm:py-8">
         {/* Intro: headline and copy share one baseline */}
-     <header className="grid items-center gap-3 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
-  <h2 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.1] tracking-tight text-navy">
-    Get Custom <span className="text-orange-400">Display Racks</span> for Your Store
-  </h2>
-  <div className="flex flex-col gap-2">
-    <p className="text-[15px] leading-normal text-gray-700">
-      Looking for a reliable display steel rack manufacturer in Noida? Arya Insulation manufactures steel display racks for supermarkets, grocery stores, garment shops, pharmacies and showrooms.
-    </p>
-  </div>
-</header>
-
+        <header className="grid items-center gap-3 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+          <h2 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.1] tracking-tight text-navy">
+            Get Custom <span className="text-orange-400">Display Racks</span> for Your Store
+          </h2>
+          <div className="flex flex-col gap-2">
+            <p className="text-[15px] leading-normal text-gray-700">
+              Looking for a reliable display steel rack manufacturer in Noida? Arya Insulation manufactures steel display racks for supermarkets, grocery stores, garment shops, pharmacies and showrooms.
+            </p>
+          </div>
+        </header>
 
         {/* Configurator */}
-        <div className="mt-5 border-2 border-navy">
+        <div className="mt-5">
           {submitted ? (
             <div role="status" className="mx-auto flex min-h-[360px] max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
               <h3 className="text-3xl font-extrabold text-navy">Thank you!</h3>
@@ -359,7 +368,6 @@ Contact: ${phone}`;
                       {errors.type}
                     </p>
                   )}
-
                 </fieldset>
 
                 <figure className="mt-3 flex flex-1 flex-col items-center justify-end gap-2">
@@ -373,64 +381,139 @@ Contact: ${phone}`;
               </div>
 
               {/* Contact details */}
-              <div className="flex flex-col gap-2.5 border-t-2 border-navy bg-gray-50 p-4 sm:p-5 lg:border-l-2 lg:border-t-0">
+              <div className="flex flex-col gap-5 border-t-4 border-navy bg-gray-50 p-5 sm:p-6 lg:border-l-4 lg:border-t-0">
                 <div>
-                  <h3 className="text-lg font-extrabold text-navy">Get a quotation</h3>
-                  <p className="text-sm text-gray-600">Tell us your opening date and we&apos;ll plan backwards from it.</p>
+                  <h3 className="text-xl font-extrabold text-navy">Get a quotation</h3>
+                  <p className="mt-1 text-sm text-gray-600">
+                    Share your details and our team will call you with sizes, shelf counts and pricing.
+                  </p>
                 </div>
 
-                {fields.map(([id, label, type, key]) => (
-                  <label key={id} htmlFor={id} className="flex flex-col text-sm font-semibold text-navy">
-                    <span>
-                      {label}
-                      {REQUIRED.includes(key) && <span className="text-red-600"> *</span>}
-                    </span>
-                    <input
-                      id={id}
-                      name={key}
-                      type={type}
-                      value={formData[key]}
-                      onChange={handleChange}
-                      onBlur={handleBlur}
-                      autoComplete={key === "name" ? "name" : key === "phone" ? "tel" : undefined}
-                      inputMode={key === "phone" ? "numeric" : undefined}
-                      maxLength={key === "phone" ? 10 : undefined}
-                      min={key === "date" ? new Date().toISOString().split("T")[0] : undefined}
-                      aria-invalid={!!errors[key]}
-                      aria-describedby={errors[key] ? `${id}-error` : undefined}
-                      className={`${inputClass} ${errors[key] ? "!border-red-500" : ""}`}
-                    />
-                    {errors[key] && (
-                      <span id={`${id}-error`} role="alert" className="mt-1 text-sm font-medium text-red-600">
-                        {errors[key]}
+                <div className="flex flex-col gap-4">
+                  {/* Name */}
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="n-name" className={labelClass}>
+                      <span>
+                        Your name <span className="text-red-600">*</span>
                       </span>
+                    </label>
+                    <input
+                      {...inputProps("name")}
+                      type="text"
+                      autoComplete="name"
+                      placeholder="e.g. Rahul Sharma"
+                      className={`${boxBase} ${boxState(errors.name)}`}
+                    />
+                    {errors.name && (
+                      <p id="n-name-error" role="alert" className="text-sm font-medium text-red-600">
+                        {errors.name}
+                      </p>
                     )}
-                  </label>
-                ))}
+                  </div>
+
+                  {/* Phone */}
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="n-phone" className={labelClass}>
+                      <span>
+                        Mobile / WhatsApp number <span className="text-red-600">*</span>
+                      </span>
+                    </label>
+                    <div
+                      className={`flex border bg-white focus-within:ring-2 ${
+                        errors.phone
+                          ? "border-red-500 focus-within:ring-red-200"
+                          : "border-gray-300 hover:border-gray-400 focus-within:border-navy focus-within:ring-navy/20"
+                      }`}
+                    >
+                      <span className="flex items-center border-r border-gray-300 bg-gray-100 px-3 text-sm font-semibold text-gray-700">
+                        +91
+                      </span>
+                      <input
+                        {...inputProps("phone")}
+                        type="tel"
+                        inputMode="numeric"
+                        autoComplete="tel-national"
+                        maxLength={10}
+                        placeholder="98765 43210"
+                        className="h-12 min-w-0 flex-1 bg-transparent px-3 text-base text-navy placeholder:text-gray-400 focus:outline-none"
+                      />
+                    </div>
+                    {errors.phone ? (
+                      <p id="n-phone-error" role="alert" className="text-sm font-medium text-red-600">
+                        {errors.phone}
+                      </p>
+                    ) : (
+                      <p className="text-xs text-gray-500">10-digit Indian mobile number</p>
+                    )}
+                  </div>
+
+                  {/* Sector + opening date */}
+                  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="n-sector" className={labelClass}>
+                        <span>Sector / market</span>
+                        <span className="text-xs font-normal text-gray-500">Optional</span>
+                      </label>
+                      <input
+                        {...inputProps("sector")}
+                        type="text"
+                        placeholder="e.g. Sector 18"
+                        className={`${boxBase} ${boxState(false)}`}
+                      />
+                    </div>
+
+                    <div className="flex flex-col gap-1.5">
+                      <label htmlFor="n-date" className={labelClass}>
+                        <span>Planned opening</span>
+                        <span className="text-xs font-normal text-gray-500">Optional</span>
+                      </label>
+                      <input
+                        {...inputProps("date")}
+                        type="date"
+                        min={new Date().toISOString().split("T")[0]}
+                        className={`${boxBase} ${boxState(false)}`}
+                      />
+                    </div>
+                  </div>
+                </div>
 
                 {status && (
-                  <p role="alert" className="text-[15px] font-semibold text-red-600">
+                  <p role="alert" className="border-l-4 border-red-600 bg-red-50 p-3 text-sm font-semibold text-red-700">
                     {status}
                   </p>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="btn-orange mt-auto w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  {loading ? "Sending..." : "Get my quote"}
-                </button>
-                <p className="text-center text-[13px] text-gray-600">
-                  Call +91 8587901795 or{" "}
-                  <a
-                    href="https://wa.me/918587901795"
-                    onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
-                    className="font-semibold text-navy underline"
+                <div className="mt-auto flex flex-col gap-3">
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="btn-orange w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    chat with us on WhatsApp
-                  </a>
-                </p>
+                    {loading ? "Sending..." : "Get my quote"}
+                  </button>
+
+                  <div className="flex items-center gap-3 text-xs text-gray-500">
+                    <span className="h-px flex-1 bg-gray-300" />
+                    or contact us directly
+                    <span className="h-px flex-1 bg-gray-300" />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <a href="tel:+918587901795" className={outlineBtn} style={{ backgroundColor: "#e82f17", color: "white", borderColor: "#e82f17" }}>
+                      Call +91 8587901795
+                    </a>
+                    <a
+                      href="https://wa.me/918587901795"
+                      onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={outlineBtn}
+                      style={{ backgroundColor: "#25D366", color: "white", borderColor: "#25D366" }}
+                    >
+                      WhatsApp
+                    </a>
+                  </div>
+                </div>
               </div>
             </form>
           )}
@@ -442,9 +525,9 @@ Contact: ${phone}`;
             <li key={point}>{point}</li>
           ))}
         </ul>
-        <p className="mt-2 text-[13px] text-gray-600">
+        {/* <p className="mt-2 text-[13px] text-gray-600">
           Manufacturing since 2011. Serving Noida, Greater Noida and Noida Extension.
-        </p>
+        </p> */}
       </div>
     </section>
   );
