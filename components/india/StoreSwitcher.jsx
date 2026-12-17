@@ -205,19 +205,19 @@ const select = (i) => {
                   </div>
 
 {/* IMAGE AREA */}
-<div className="relative min-h-[300px] overflow-hidden bg-[#E9EDEB] sm:min-h-[380px] md:min-h-[500px]">
+<div className="relative min-h-[300px] overflow-hidden bg-white sm:min-h-[380px] md:min-h-[500px]">
 
   <img
     src={s.image}
     alt={s.name}
     loading="lazy"
-    className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+    className="absolute inset-0 h-full w-full object-contain object-center transition-transform duration-700 hover:scale-105"
   />
 
   {/* Subtle image overlay */}
-  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+  <div className="absolute inset-0 " />
 
-  <div className="absolute bottom-5 left-5 z-10 bg-white/95 px-4 py-2">
+  <div className="absolute bottom-3.5 left-5 z-10 bg-white/95 px-4 py-2">
     <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-navy">
       Retail Display Solutions
     </span>
