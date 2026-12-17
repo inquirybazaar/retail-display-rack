@@ -17,7 +17,6 @@ export const gurgaon = {
     "paras": [
       "Arya Insulation is a Delhi-based manufacturer of steel display racks, supplying retail display solutions to businesses in Gurgaon and other parts of India. Established in 2011, we manufacture racks for supermarkets, grocery shops, departmental stores, garment outlets, pharmacies and commercial showrooms.",
       "Our in-house manufacturing process includes punching, bending, welding and powder coating. We focus on practical rack designs, suitable dimensions and durable finishes for everyday retail use.",
-      "Whether you are setting up a new retail outlet in Gurgaon or upgrading an existing store, we can help you select suitable display rack configurations."
     ],
     "sub": "Our manufacturing facilities and capabilities include:",
     "specs": [

@@ -13,6 +13,7 @@ const staticPages = [
   "/privacy-policy",
   "/products",
   "/display-steel-rack-manufacturer-in-delhi",
+  "/display-steel-rack-manufacturer-in-ghaziabad",
   "/display-steel-rack-manufacturer-in-gurgaon",
   "/display-steel-rack-manufacturer-in-noida",
   "/terms-and-conditions",

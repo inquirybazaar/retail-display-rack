@@ -3,7 +3,6 @@ import FAQ from "@/components/FAQ";
 import HeroLeadForm from '@/components/delhi/HeroLeadForm'
 import Reviews from '@/components/CityPageReviews'
 import { cityReviews } from '@/data/cityReviews'
-import Stats from '@/components/delhi/Stats'
 import ShelfRange from '@/components/delhi/ShelfRange'
 import FactoryPlate from '@/components/delhi/FactoryPlate'
 import AisleSigns from '@/components/delhi/AisleSigns'
@@ -12,13 +11,9 @@ import StoreSelector from '@/components/delhi/StoreSelector'
 import StackedSteps from '@/components/delhi/StackedSteps'
 import AreaBoard from '@/components/delhi/AreaBoard'
 import TagCta from '@/components/delhi/TagCta'
+import TrustStats from '@/components/noida/TrustStats';
 
-const stats = [
-  { text: "2011", label: "Manufacturing since" },
-  { text: "10", label: "Rack categories" },
-  { text: "4", label: "Steps from enquiry to delivery" },
-  { text: "7–10", label: "Days typical delivery" },
-]
+
 const faqs = [
   [
     "Who is a display steel rack manufacturer in Delhi?",
@@ -65,7 +60,7 @@ export default function Delhi() {
         ]}
       />
       <HeroLeadForm />
-      <Stats items={stats} />
+      <TrustStats />
       <ShelfRange />
       <FactoryPlate />
       <AisleSigns />

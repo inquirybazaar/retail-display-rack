@@ -2,7 +2,6 @@ import CityHeader from '@/components/CityHeader'
 import Reviews from '@/components/CityPageReviews'
 import { cityReviews } from '@/data/cityReviews'
 import Hero from '@/components/gurgaon/Hero'
-import TrustStrip from '@/components/gurgaon/TrustStrip'
 import Showcase from '@/components/gurgaon/Showcase'
 import Pillars from '@/components/gurgaon/Pillars'
 import CategoryAccordion from '@/components/gurgaon/CategoryAccordion'
@@ -12,6 +11,7 @@ import StepTabs from '@/components/gurgaon/StepTabs'
 import AreaCloud from '@/components/gurgaon/AreaCloud'
 import ActionBand from '@/components/gurgaon/ActionBand'
 import FAQ from '@/components/FAQ'
+import TrustStats from '@/components/noida/TrustStats'
 
 const faqs = [
   [
@@ -59,7 +59,7 @@ export default function Gurgaon() {
         ]}
       />
       <Hero />
-      <TrustStrip />
+      <TrustStats />
       <Showcase />
       <Pillars />
       <CategoryAccordion />

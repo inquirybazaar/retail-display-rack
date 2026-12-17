@@ -16,6 +16,7 @@ const ratings = [
 export const cityReviews = {
   delhi: { featured, ratings },
   noida: { featured, ratings },
+  ghaziabad: { featured, ratings },
   gurgaon: {
     "title": "What Our Customers Say About Us",
     "intro": "We value the trust of businesses that choose Arya Insulation for their retail display and storage requirements.",
