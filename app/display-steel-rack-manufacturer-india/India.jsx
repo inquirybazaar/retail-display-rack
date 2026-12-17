@@ -16,6 +16,7 @@ import StoreSwitcher from "@/components/india/StoreSwitcher";
 import WhyMosaic from "@/components/india/WhyMosaic";
 import { faqs, faqTitle, hero, stats } from "@/data/indiaPage";
 import React from 'react'
+import TrustStats from "@/components/noida/TrustStats";
 
 export default function India() {
   return (
@@ -35,7 +36,7 @@ export default function India() {
       <Intro />
       <RangeViewer />
       <ManufacturingUnit />
-      <Stats items={stats} />
+      <TrustStats />
       <CategoryIndex />
       <WhyMosaic />
       <StoreSwitcher />
