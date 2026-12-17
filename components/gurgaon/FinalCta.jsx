@@ -4,7 +4,7 @@ import { handleCallClick } from "@/lib/track";
 
 const cities = [
   ["Delhi", "/display-steel-rack-manufacturer-in-delhi"],
-  ["Noida", "/retail-display-in-noida"],
+  ["Noida", "/display-steel-rack-manufacturer-in-noida"],
 ];
 
 export default function FinalCta() {

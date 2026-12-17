@@ -1,8 +1,20 @@
 const stats = [
-  ["2011", "Manufacturing since"],
-  ["4.5/5", "Rating from 72 users"],
-  ["₹52,000", "Display packages starting from"],
-  ["1-year", "Warranty on structure"],
+  [
+    "2011",
+    "Manufacturing since"
+  ],
+  [
+    "10",
+    "Rack categories"
+  ],
+  [
+    "4",
+    "Steps from enquiry to delivery"
+  ],
+  [
+    "7–10",
+    "Days typical delivery"
+  ]
 ];
 
 export default function TrustStats() {

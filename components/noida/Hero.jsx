@@ -5,10 +5,10 @@ import axios from "axios";
 import { handleWhatsappClick } from "@/lib/track";
 
 const points = [
-  "Ready display packages at one fixed price",
-  "Fitted before your opening date",
-  "Free site visit across Noida & Greater Noida",
-  "1-year warranty and GST invoice",
+  "Customised rack sizes and shelf counts",
+  "In-house manufacturing",
+  "Quality-tested products",
+  "Pan-India supply",
 ];
 
 const shopTypes = [
@@ -28,13 +28,7 @@ const fields = [
   ["n-date", "Planned opening", "date", "date"],
 ];
 
-const initialFormData = {
-  name: "",
-  phone: "",
-  sector: "",
-  date: "",
-  type: "",
-};
+const initialFormData = { name: "", phone: "", sector: "", date: "", type: "" };
 
 const validateField = (name, value) => {
   const v = value.trim();
@@ -56,10 +50,136 @@ const validateField = (name, value) => {
   }
 };
 
-const REQUIRED = ["name", "phone", "type"];
+// Same order as on screen, so focus jumps to the first problem
+const REQUIRED = ["type", "name", "phone"];
+
+/* ---------- Rack drawing ---------- */
+
+// Shelf layout for each shop type. y = shelf height, goods = [width, height] pattern
+const layouts = {
+  "Garment / boutique": {
+    shelves: [{ y: 62, goods: [[46, 22], [46, 30], [46, 18]] }, { y: 270, goods: [[58, 34]] }],
+    rail: 92,
+  },
+  "Cosmetics & gift shop": {
+    shelves: [62, 104, 146, 188, 230, 270].map((y, i) => ({
+      y,
+      goods: i % 2 ? [[10, 26], [10, 20], [22, 15]] : [[14, 18], [8, 30], [14, 18]],
+      round: 4,
+    })),
+  },
+  "Footwear store": {
+    shelves: [78, 126, 174, 222, 270].map((y) => ({ y, goods: [[36, 14]], round: 7 })),
+    tilt: true,
+  },
+  "Pharmacy / medical store": {
+    shelves: [54, 90, 126, 162, 198, 234, 270].map((y) => ({ y, goods: [[18, 22], [18, 22], [12, 26]] })),
+  },
+  "Grocery / kirana store": {
+    shelves: [
+      { y: 72, goods: [[22, 34]], round: 6 },
+      { y: 134, goods: [[30, 40], [20, 30]] },
+      { y: 200, goods: [[26, 44]], round: 8 },
+      { y: 270, goods: [[50, 48]], round: 12 },
+    ],
+  },
+  "Other retail shop": {
+    shelves: [72, 138, 204, 270].map((y) => ({ y, goods: [[34, 30], [24, 42]] })),
+  },
+};
+
+const emptyRack = { shelves: [72, 138, 204, 270].map((y) => ({ y, goods: [] })) };
+
+function placeGoods(pattern, start, end) {
+  const items = [];
+  if (!pattern.length) return items;
+  let x = start;
+  for (let i = 0; ; i++) {
+    const [w, h] = pattern[i % pattern.length];
+    if (x + w > end) return items;
+    items.push({ x, w, h, accent: i % 4 === 1 });
+    x += w + 6;
+  }
+}
+
+function Rack({ type }) {
+  const layout = layouts[type] || emptyRack;
+  const bays = [[30, 170], [190, 330]];
+
+  return (
+    <svg
+      viewBox="0 0 360 300"
+      role="img"
+      aria-label={type ? `Illustrative rack layout for ${type}` : "Empty steel display rack"}
+      className="h-auto w-full max-w-[240px]"
+    >
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .rack-goods { animation: rack-settle .35s ease-out; }
+        }
+        @keyframes rack-settle { from { opacity: 0; transform: translateY(-8px); } }
+      `}</style>
+
+      {/* Slotted uprights */}
+      {[18, 175, 332].map((x) => (
+        <g key={x}>
+          <rect x={x} y="14" width="10" height="274" className="fill-navy" />
+          {Array.from({ length: 22 }, (_, i) => (
+            <rect key={i} x={x + 3.5} y={22 + i * 12} width="3" height="6" rx="1" className="fill-white" />
+          ))}
+          <rect x={x - 4} y="288" width="18" height="4" className="fill-navy" />
+        </g>
+      ))}
+
+      <g key={type} className="rack-goods">
+        {bays.map(([start, end]) => (
+          <g key={start}>
+            {layout.shelves.map(({ y, goods, round = 2 }) => (
+              <g key={y} transform={layout.tilt ? `rotate(-6 ${(start + end) / 2} ${y})` : undefined}>
+                {placeGoods(goods, start + 4, end - 2).map((g) => (
+                  <rect
+                    key={g.x}
+                    x={g.x}
+                    y={y - g.h}
+                    width={g.w}
+                    height={g.h}
+                    rx={round}
+                    strokeWidth="1.5"
+                    className={`stroke-navy ${g.accent ? "fill-brand" : "fill-white"}`}
+                  />
+                ))}
+                <rect x={start - 2} y={y} width={end - start + 9} height="6" className="fill-navy" />
+              </g>
+            ))}
+
+            {layout.rail && (
+              <g>
+                <rect x={start - 2} y={layout.rail} width={end - start + 9} height="4" className="fill-navy" />
+                {Array.from({ length: 5 }, (_, i) => {
+                  const cx = start + 18 + i * 26;
+                  return (
+                    <g key={i} strokeWidth="1.5" className="stroke-navy">
+                      <path d={`M${cx} ${layout.rail + 4}v10`} fill="none" />
+                      <path
+                        d={`M${cx - 11} ${layout.rail + 22}l11-8 11 8v${i % 2 ? 92 : 68}h-22z`}
+                        className={i % 3 === 1 ? "fill-brand" : "fill-white"}
+                      />
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+          </g>
+        ))}
+      </g>
+    </svg>
+  );
+}
+
+/* ---------- Hero ---------- */
 
 const inputClass =
-  "min-h-[46px] w-full rounded-lg border border-gray-300 px-3 font-normal focus:border-navy focus:outline-none";
+  "min-h-[36px] w-full rounded-none border-0 border-b-2 border-gray-300 bg-transparent px-0 text-base font-normal focus:border-navy focus:outline-none focus-visible:bg-gray-50";
 
 export default function Hero() {
   const [formData, setFormData] = useState(initialFormData);
@@ -128,13 +248,10 @@ export default function Hero() {
         message: `Noida quote enquiry\nPlanned opening: ${date || "N/A"}`,
       };
 
-      const { data } = await axios.post(
-        "https://brandbnalo.com/api/form/add",
-        payload
-      );
+      const { data } = await axios.post("https://brandbnalo.com/api/form/add", payload);
 
       if (!data?.success) {
-        setStatus("❌ Failed to send. Please try again.");
+        setStatus("Your enquiry was not sent. Please try again.");
         return;
       }
 
@@ -144,13 +261,11 @@ Shop type: ${type}
 Sector / market: ${sector || "N/A"}
 Planned opening: ${date || "N/A"}
 
-I would like a display package price.
+I would like a quotation.
 
 Contact: ${phone}`;
 
-      const waUrl = `https://wa.me/918587901795?text=${encodeURIComponent(
-        whatsappText
-      )}`;
+      const waUrl = `https://wa.me/918587901795?text=${encodeURIComponent(whatsappText)}`;
 
       setWhatsappUrl(waUrl);
       setSubmitted(true);
@@ -162,7 +277,7 @@ Contact: ${phone}`;
       }, 1000);
     } catch (error) {
       console.error("Enquiry submission failed:", error);
-      setStatus("❌ Server error. Try again later.");
+      setStatus("We could not reach the server. Try again, or call +91 8587901795.");
     } finally {
       setLoading(false);
     }
@@ -170,148 +285,166 @@ Contact: ${phone}`;
 
   return (
     <section id="noida-quote" className="border-b border-gray-200 bg-white">
-      <div className="section-pad grid items-center gap-11 py-12 sm:py-16 lg:grid-cols-[1.4fr_1fr]">
-        <div className="flex flex-col items-start gap-5">
-          <span className="rounded-full border border-navy px-4 py-1.5 text-[13px] font-semibold">
-            Noida · Greater Noida · Noida Extension
-          </span>
-          <h1 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.1] tracking-tight text-navy">
-            Retail Display Rack Manufacturer in Noida
-          </h1>
-          <p className="text-[19px] text-gray-600">
-            Fixed-price retail display rack packages for garment, pharmacy, cosmetic and grocery shops, fitted before
-            your opening day.
-          </p>
-          <p className="text-[14.5px] text-gray-600">
-            New shops open every month in Sector 18, Noida Extension&apos;s societies and the markets along the
-            Noida–Greater Noida Expressway. Arya Insulation designs, makes and fits retail display racks that show your
-            products well and are ready on time, with a free site visit and a fixed quote within 24 hours.
-          </p>
-          <ul className="grid w-full gap-x-5 gap-y-3 text-[15.5px] sm:grid-cols-2">
-            {points.map((point) => (
-              <li key={point} className="flex gap-2.5">
-                <span aria-hidden="true" className="font-bold text-brand">✓</span>
-                {point}
-              </li>
-            ))}
-          </ul>
-          <p className="text-[14.5px] text-gray-600">
-            <span aria-hidden="true" className="text-brand">★ </span>
-            Rated 4.5/5 from 72 users · Manufacturing since 2011
-          </p>
+      <div className="section-pad py-6 sm:py-8">
+        {/* Intro: headline and copy share one baseline */}
+     <header className="grid items-center gap-3 lg:grid-cols-[1.3fr_1fr] lg:gap-10">
+  <h2 className="text-[clamp(32px,4.2vw,54px)] font-extrabold leading-[1.1] tracking-tight text-navy">
+    Get Custom <span className="text-orange-400">Display Racks</span> for Your Store
+  </h2>
+  <div className="flex flex-col gap-2">
+    <p className="text-[15px] leading-normal text-gray-700">
+      Looking for a reliable display steel rack manufacturer in Noida? Arya Insulation manufactures steel display racks for supermarkets, grocery stores, garment shops, pharmacies and showrooms.
+    </p>
+  </div>
+</header>
+
+
+        {/* Configurator */}
+        <div className="mt-5 border-2 border-navy">
+          {submitted ? (
+            <div role="status" className="mx-auto flex min-h-[360px] max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
+              <h3 className="text-3xl font-extrabold text-navy">Thank you!</h3>
+              <p className="text-gray-600">Your enquiry has been received. Our team will get in touch with you shortly.</p>
+              <a
+                href={whatsappUrl}
+                onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] w-full items-center justify-center bg-green-700 px-6 font-semibold text-white"
+              >
+                Continue on WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => setSubmitted(false)}
+                className="min-h-[44px] px-4 text-sm font-semibold text-navy underline"
+              >
+                Submit another enquiry
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} noValidate className="grid lg:grid-cols-[1.3fr_1fr]">
+              {/* Shop type drives the drawing */}
+              <div className="flex min-w-0 flex-col p-4 sm:p-5">
+                <fieldset aria-describedby={errors.type ? "n-type-error" : undefined} className="min-w-0">
+                  <legend className="float-left mb-3 w-full text-lg font-extrabold text-navy">
+                    What kind of shop are you fitting out? <span className="text-red-600">*</span>
+                  </legend>
+
+                  <div className="clear-both grid grid-cols-2 gap-2 sm:grid-cols-3">
+                    {shopTypes.map((type, i) => (
+                      <label key={type} className="cursor-pointer">
+                        <input
+                          id={i === 0 ? "n-type" : undefined}
+                          type="radio"
+                          name="type"
+                          value={type}
+                          checked={formData.type === type}
+                          onChange={handleChange}
+                          className="peer sr-only"
+                        />
+                        <span
+                          className={`flex h-full min-h-[44px] items-center border px-3 py-1.5 text-[13.5px] font-semibold leading-snug text-navy hover:border-navy peer-checked:border-navy peer-checked:bg-navy peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2 ${
+                            errors.type ? "border-red-500" : "border-gray-300"
+                          }`}
+                        >
+                          {type}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+
+                  {errors.type && (
+                    <p id="n-type-error" role="alert" className="mt-2 text-sm font-medium text-red-600">
+                      {errors.type}
+                    </p>
+                  )}
+
+                </fieldset>
+
+                <figure className="mt-3 flex flex-1 flex-col items-center justify-end gap-2">
+                  <Rack type={formData.type} />
+                  <figcaption className="text-center text-[13px] text-gray-600">
+                    {formData.type
+                      ? "Sample layout. Sizes and shelf counts are made to your space."
+                      : "Choose a shop type to stock the rack."}
+                  </figcaption>
+                </figure>
+              </div>
+
+              {/* Contact details */}
+              <div className="flex flex-col gap-2.5 border-t-2 border-navy bg-gray-50 p-4 sm:p-5 lg:border-l-2 lg:border-t-0">
+                <div>
+                  <h3 className="text-lg font-extrabold text-navy">Get a quotation</h3>
+                  <p className="text-sm text-gray-600">Tell us your opening date and we&apos;ll plan backwards from it.</p>
+                </div>
+
+                {fields.map(([id, label, type, key]) => (
+                  <label key={id} htmlFor={id} className="flex flex-col text-sm font-semibold text-navy">
+                    <span>
+                      {label}
+                      {REQUIRED.includes(key) && <span className="text-red-600"> *</span>}
+                    </span>
+                    <input
+                      id={id}
+                      name={key}
+                      type={type}
+                      value={formData[key]}
+                      onChange={handleChange}
+                      onBlur={handleBlur}
+                      autoComplete={key === "name" ? "name" : key === "phone" ? "tel" : undefined}
+                      inputMode={key === "phone" ? "numeric" : undefined}
+                      maxLength={key === "phone" ? 10 : undefined}
+                      min={key === "date" ? new Date().toISOString().split("T")[0] : undefined}
+                      aria-invalid={!!errors[key]}
+                      aria-describedby={errors[key] ? `${id}-error` : undefined}
+                      className={`${inputClass} ${errors[key] ? "!border-red-500" : ""}`}
+                    />
+                    {errors[key] && (
+                      <span id={`${id}-error`} role="alert" className="mt-1 text-sm font-medium text-red-600">
+                        {errors[key]}
+                      </span>
+                    )}
+                  </label>
+                ))}
+
+                {status && (
+                  <p role="alert" className="text-[15px] font-semibold text-red-600">
+                    {status}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="btn-orange mt-auto w-full justify-center disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {loading ? "Sending..." : "Get my quote"}
+                </button>
+                <p className="text-center text-[13px] text-gray-600">
+                  Call +91 8587901795 or{" "}
+                  <a
+                    href="https://wa.me/918587901795"
+                    onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+                    className="font-semibold text-navy underline"
+                  >
+                    chat with us on WhatsApp
+                  </a>
+                </p>
+              </div>
+            </form>
+          )}
         </div>
 
-        {submitted ? (
-          <div className="flex min-h-[420px] flex-col items-center justify-center gap-3 rounded-2xl border border-t-4 border-gray-200 border-t-brand bg-white p-6 text-center shadow-xl">
-            <span aria-hidden="true" className="text-5xl text-green-500">✓</span>
-            <h2 className="text-[22px] font-extrabold text-navy">Thank You!</h2>
-            <p className="text-sm text-gray-600">
-              Your enquiry has been received. Our team will get in touch with you shortly.
-            </p>
-            <a
-              href={whatsappUrl}
-              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 inline-flex min-h-[46px] w-full items-center justify-center rounded-lg bg-green-600 px-6 font-semibold text-white"
-            >
-              Continue on WhatsApp
-            </a>
-            <button
-              type="button"
-              onClick={() => setSubmitted(false)}
-              className="min-h-[44px] px-4 text-sm font-semibold text-navy underline"
-            >
-              Submit another enquiry
-            </button>
-          </div>
-        ) : (
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className="flex flex-col gap-3.5 rounded-2xl border border-t-4 border-gray-200 border-t-brand bg-white p-6 shadow-xl"
-          >
-            <h2 className="text-[22px] font-extrabold text-navy">Get a Display Package for My Shop</h2>
-            <span className="text-sm text-gray-600">Tell us your opening date and we&apos;ll plan backwards from it.</span>
-
-            {fields.map(([id, label, type, key]) => (
-              <label key={id} htmlFor={id} className="flex flex-col gap-1.5 text-sm font-semibold">
-                <span>
-                  {label}
-                  {REQUIRED.includes(key) && <span className="text-red-500"> *</span>}
-                </span>
-                <input
-                  id={id}
-                  name={key}
-                  type={type}
-                  value={formData[key]}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  autoComplete={key === "name" ? "name" : key === "phone" ? "tel" : undefined}
-                  inputMode={key === "phone" ? "numeric" : undefined}
-                  maxLength={key === "phone" ? 10 : undefined}
-                  min={key === "date" ? new Date().toISOString().split("T")[0] : undefined}
-                  aria-invalid={!!errors[key]}
-                  aria-describedby={errors[key] ? `${id}-error` : undefined}
-                  className={`${inputClass} ${errors[key] ? "!border-red-500" : ""}`}
-                />
-                {errors[key] && (
-                  <span id={`${id}-error`} role="alert" className="text-sm font-medium text-red-600">
-                    {errors[key]}
-                  </span>
-                )}
-              </label>
-            ))}
-
-            <label htmlFor="n-type" className="flex flex-col gap-1.5 text-sm font-semibold">
-              <span>
-                Type of shop <span className="text-red-500">*</span>
-              </span>
-              <select
-                id="n-type"
-                name="type"
-                value={formData.type}
-                onChange={handleChange}
-                onBlur={handleBlur}
-                aria-invalid={!!errors.type}
-                aria-describedby={errors.type ? "n-type-error" : undefined}
-                className={`${inputClass} bg-white ${errors.type ? "!border-red-500" : ""}`}
-              >
-                <option value="" disabled>Select type of shop</option>
-                {shopTypes.map((type) => (
-                  <option key={type} value={type}>{type}</option>
-                ))}
-              </select>
-              {errors.type && (
-                <span id="n-type-error" role="alert" className="text-sm font-medium text-red-600">
-                  {errors.type}
-                </span>
-              )}
-            </label>
-
-            {status && (
-              <p role="alert" className="text-center text-[15px] font-semibold text-red-600">
-                {status}
-              </p>
-            )}
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="btn-orange justify-center disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "Sending..." : "Get My Package Price"}
-            </button>
-            <span className="text-center text-[13px] text-gray-600">Free site visit · No obligation to order</span>
-            <a
-              href="https://wa.me/918587901795"
-              onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
-              className="text-center text-sm font-semibold underline"
-            >
-              Prefer WhatsApp? Chat with us →
-            </a>
-          </form>
-        )}
+        {/* Proof, set as one quiet shelf under the configurator */}
+        <ul className="grid gap-x-8 gap-y-3 border-b-4 border-navy py-3 text-[13.5px] font-semibold text-navy sm:grid-cols-2 lg:flex lg:justify-between">
+          {points.map((point) => (
+            <li key={point}>{point}</li>
+          ))}
+        </ul>
+        <p className="mt-2 text-[13px] text-gray-600">
+          Manufacturing since 2011. Serving Noida, Greater Noida and Noida Extension.
+        </p>
       </div>
     </section>
   );

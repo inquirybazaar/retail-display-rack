@@ -121,14 +121,12 @@ export const price = {
     "Material specifications.",
     "Surface finish and colour.",
     "Required shelf loading capacity.",
-    "Accessories and additional fixtures.",
-    "Total order quantity and delivery location.",
   ],
   after: [
     "Arya Insulation provides quotations according to the selected specifications and project requirements.",
     "For Delhi buyers, our website also features a dedicated supermarket rack price section with selected product examples. For other Indian locations, contact our team for a quotation based on your destination and requirements.",
   ],
-  cta: "Get an Exact Price for Your Store – Share Your Requirements Today.",
+  cta: "Get an Exact Price for Your Store.",
 };
 
 export const process = {
@@ -150,7 +148,7 @@ export const cities = {
   ],
   items: [
     { city: "Delhi", href: "/display-steel-rack-manufacturer-in-delhi", title: "Display Steel Rack Manufacturer in Delhi", text: ["Retailers in Delhi can explore grocery display racks, supermarket gondola units, garment racks, counters and other commercial shelving solutions.", "Whether you are setting up a new shop or renovating an existing showroom, our team can discuss suitable configurations based on your store dimensions and display requirements."] },
-    { city: "Noida", href: "/retail-display-in-noida", title: "Display Steel Rack Manufacturer in Noida", text: ["Businesses in Noida can enquire about customised steel display racks for supermarkets, retail stores, showrooms, pharmacies and commercial outlets.", "Share your required rack categories, dimensions and quantities to discuss the suitable manufacturing options."] },
+    { city: "Noida", href: "/display-steel-rack-manufacturer-in-noida", title: "Display Steel Rack Manufacturer in Noida", text: ["Businesses in Noida can enquire about customised steel display racks for supermarkets, retail stores, showrooms, pharmacies and commercial outlets.", "Share your required rack categories, dimensions and quantities to discuss the suitable manufacturing options."] },
     { city: "Gurgaon", href: "/retail-display-in-gurgaon", title: "Display Steel Rack Manufacturer in Gurgaon", text: ["For retail businesses in Gurgaon and Gurugram, we offer display rack solutions for supermarkets, departmental stores, garment showrooms and specialist retail outlets.", "Our team can discuss suitable shelving arrangements according to your merchandise and store layout."] },
     { city: "Ghaziabad", title: "Display Steel Rack Manufacturer in Ghaziabad", text: ["Retailers and commercial businesses in Ghaziabad can explore different steel display rack categories, including wall-mounted racks, gondola shelving, garment displays and heavy-duty fixtures.", "Contact us with your requirements to discuss product specifications and delivery arrangements."] },
   ],

@@ -14,7 +14,7 @@ const staticPages = [
   "/products",
   "/display-steel-rack-manufacturer-in-delhi",
   "/retail-display-in-gurgaon",
-  "/retail-display-in-noida",
+  "/display-steel-rack-manufacturer-in-noida",
   "/terms-and-conditions",
 ];
 

@@ -14,7 +14,6 @@ import { Quote, Star } from "lucide-react";
 import { testimonials } from "@/data/content";
 
 const SCROLL_PER_REVIEW = 90; 
-const LEAF = "28px 90px 28px 90px";
 const DEFAULT_ITEMS = testimonials;
 
 function Typewriter({ text }) {

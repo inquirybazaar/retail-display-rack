@@ -177,7 +177,7 @@ export default function CityHeader({
             <motion.h1
               variants={fadeUp}
               className={`mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] md:text-[60px] lg:text-[50px] xl:text-[60px] ${
-                wrapTitle ? "" : "min-[1440px]:whitespace-nowrap min-[1440px]:text-[70px]"
+                wrapTitle ? "" : "min-[1840px]:whitespace-nowrap min-[1440px]:text-[70px]"
               }`}
             >
               {before}

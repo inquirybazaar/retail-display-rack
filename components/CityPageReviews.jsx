@@ -39,7 +39,7 @@ function Avatar({ name }) {
   );
 }
 
-export default function Reviews() {
+export default function CityPageReviews() {
   return (
     <section id="delhi-reviews" className="border-b border-gray-200 bg-slate-50">
       <div className="section-pad py-14 lg:py-24">
