@@ -1,0 +1,36 @@
+diff a/components/FAQ.jsx b/components/FAQ.jsx	(rejected hunks)
+@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
+ import { Plus } from "lucide-react";
+ import { faqs } from "@/data/content";
+ 
+-export default function FAQ() {
++export default function FAQ({ items = faqs, title, intro }) {
+   const [openIndex, setOpenIndex] = useState(0);
+ 
+   return (
+@@ -21,10 +21,14 @@ export default function FAQ() {
+             <span className="h-[2px] w-5 bg-brand" /> FAQ
+           </span>
+           <h2 className="mt-4 text-[36px] font-extrabold leading-[1.15] tracking-tight">
+-            Frequently Asked <span className="text-brand">Questions</span>
++            {title ?? (
++              <>
++                Frequently Asked <span className="text-brand">Questions</span>
++              </>
++            )}
+           </h2>
+           <p className="mt-4 text-[14.5px] leading-relaxed text-navy/80">
+-            Everything you need to know about our display racks and trolleys. Can’t find your answer? Talk to our team.
++            {intro ?? "Everything you need to know about our display racks and trolleys. Can’t find your answer? Talk to our team."}
+           </p>
+           <a href="/contact" className="btn-orange mt-7 !py-3">
+             Contact Us
+@@ -32,7 +36,7 @@ export default function FAQ() {
+         </motion.div>
+ 
+         <div className="space-y-4">
+-          {faqs.map((item, index) => {
++          {items.map((item, index) => {
+             const isOpen = openIndex === index;
+ 
+             return (

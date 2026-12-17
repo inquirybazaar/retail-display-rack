@@ -68,7 +68,10 @@ export default function CityHeader({
   accent = "#FDE68A", // light yellow default
   breadcrumbs = [],
   cards = [],
+  wrapTitle = false, // for long titles that must not be forced onto one line
+  textAs = "p",
 }) {
+  const Text = textAs === "h2" ? motion.h2 : motion.p;
   const [before, accentText, after] = splitTitle(title, highlight);
   const image = backgroundImage || FALLBACK_IMG;
   const accentColor = accent ? { color: accent } : undefined;
@@ -173,7 +176,9 @@ export default function CityHeader({
             {/* Title – wraps below 1440px, single line on wide desktop */}
             <motion.h1
               variants={fadeUp}
-              className="mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] md:text-[60px] lg:text-[50px] xl:text-[60px] min-[1440px]:whitespace-nowrap min-[1440px]:text-[70px]"
+              className={`mt-2 text-balance break-words text-[clamp(30px,9.5vw,44px)] font-extrabold leading-[1.12] tracking-tight text-navy sm:mt-6 sm:text-[56px] sm:leading-[1.1] md:text-[60px] lg:text-[50px] xl:text-[60px] ${
+                wrapTitle ? "" : "min-[1440px]:whitespace-nowrap min-[1440px]:text-[70px]"
+              }`}
             >
               {before}
               {accentText && (
@@ -185,12 +190,12 @@ export default function CityHeader({
             </motion.h1>
 
             {text && (
-              <motion.p
+              <Text
                 variants={fadeUp}
                 className="mt-3 max-w-[500px] text-[16px] leading-relaxed text-navy/80 sm:mt-6 sm:text-[18px] md:text-[20px] lg:max-w-[400px] lg:text-[18px] xl:max-w-[500px] xl:text-[20px]"
               >
                 {text}
-              </motion.p>
+              </Text>
             )}
 
             {/* {eyebrow && (
