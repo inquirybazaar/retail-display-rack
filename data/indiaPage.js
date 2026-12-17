@@ -143,7 +143,6 @@ export const cities = {
   title: "Display Steel Rack Manufacturer Serving Delhi, Noida, Gurgaon and Ghaziabad",
   paragraphs: [
     "Arya Insulation supplies retail display and steel shelving solutions to businesses across India.",
-    "We also focus on commercial requirements across Delhi NCR, including Delhi, Noida, Gurgaon and Ghaziabad.",
   ],
   items: [
     { city: "Delhi", href: "/display-steel-rack-manufacturer-in-delhi", title: "Display Steel Rack Manufacturer in Delhi", text: ["Retailers in Delhi can explore grocery display racks, supermarket gondola units, garment racks, counters and other commercial shelving solutions.", "Whether you are setting up a new shop or renovating an existing showroom, our team can discuss suitable configurations based on your store dimensions and display requirements."] },

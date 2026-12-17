@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 
 import {
   ArrowUpRight,
@@ -156,7 +157,10 @@ export default function CategoryMasonry() {
           </div>
         </div>
 
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

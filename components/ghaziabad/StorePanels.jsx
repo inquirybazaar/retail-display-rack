@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { useState } from "react";
 import { ghaziabad } from "@/data/ghaziabadContent";
@@ -71,7 +72,10 @@ export default function StorePanels() {
             );
           })}
         </ul>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

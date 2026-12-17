@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { why } from "@/data/indiaPage";
 import Heading from "./Heading";
 import { ArrowUpRight } from "lucide-react";
@@ -105,13 +106,10 @@ export default function WhyMosaic() {
     </p>
   </div>
 
-  <a
-    href="#ghaziabad-quote"
-    className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-500"
-  >
+  <QuoteButton className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-brand px-6 py-3 text-sm font-bold text-white transition-all duration-300 hover:bg-orange-500">
     Get a Quote
     <ArrowUpRight size={18} />
-  </a>
+  </QuoteButton>
 </div>
       </div>
     </section>

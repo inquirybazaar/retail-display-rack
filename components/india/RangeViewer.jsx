@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -26,9 +27,9 @@ export default function RangeViewer() {
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/80">
               Tell us your space and the products you want to display, and ask for a customised quotation.
             </p>
-            <a href="#contact" className="btn-orange mt-6 !py-3">
+            <QuoteButton className="btn-orange mt-6 !py-3">
               Get a Quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </a>
+            </QuoteButton>
           </aside>
         </div>
 

@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -104,9 +105,9 @@ export default function Intro() {
               {hero.cta}
             </p>
             <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-              <a href="#contact" className="btn-orange justify-center !py-3">
+              <QuoteButton className="btn-orange justify-center !py-3">
                 Get a Quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
-              </a>
+              </QuoteButton>
               <Link
                 href="/products"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3 font-semibold text-white transition-colors hover:bg-white hover:text-navy"

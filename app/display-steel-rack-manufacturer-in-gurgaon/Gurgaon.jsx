@@ -68,7 +68,7 @@ export default function Gurgaon() {
       <StepTabs />
       <AreaCloud />
       <Reviews id="gurgaon-reviews" {...cityReviews.gurgaon} />
-     <FAQ items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
+     <FAQ showQuote items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
       <ActionBand />
     </>
   )

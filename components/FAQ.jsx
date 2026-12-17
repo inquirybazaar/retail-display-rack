@@ -1,11 +1,12 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
 import { faqs } from "@/data/content";
 
-export default function FAQ({ items = faqs, title, intro }) {
+export default function FAQ({ items = faqs, title, intro, showQuote = false }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -31,9 +32,12 @@ export default function FAQ({ items = faqs, title, intro }) {
           <p className="mt-4 text-[14.5px] leading-relaxed text-navy/80">
             {intro ?? "Everything you need to know about our display racks and trolleys. Can’t find your answer? Talk to our team."}
           </p>
-          <a href="/contact" className="btn-orange mt-7 !py-3">
-            Contact Us
-          </a>
+          <div className="mt-7 flex flex-wrap gap-3">
+            {showQuote && <QuoteButton className="btn-orange !py-3" />}
+            <a href="/contact" className={showQuote ? "btn-navy !py-3" : "btn-orange !py-3"}>
+              Contact Us
+            </a>
+          </div>
         </motion.div>
 
         <div className="space-y-4">

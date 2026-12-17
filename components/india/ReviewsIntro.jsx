@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { ArrowRight } from "lucide-react";
 import { reviews } from "@/data/indiaPage";
 import Heading from "./Heading";
@@ -10,9 +11,9 @@ export default function ReviewsIntro() {
         <div className="max-w-3xl">
           <Heading title={reviews.title} paragraphs={reviews.paragraphs} />
         </div>
-        <a href="#contact" className="btn-orange shrink-0 !py-3">
-          Contact Us <ArrowRight aria-hidden="true" className="h-4 w-4" />
-        </a>
+        <QuoteButton className="btn-orange shrink-0 !py-3">
+          Get a Quote <ArrowRight aria-hidden="true" className="h-4 w-4" />
+        </QuoteButton>
       </div>
     </section>
   );

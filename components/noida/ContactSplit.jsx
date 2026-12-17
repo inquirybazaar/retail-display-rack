@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 
 export default function ContactSplit() {
   return (
@@ -9,7 +10,7 @@ export default function ContactSplit() {
           <p className="mt-3 text-white/85">Share your requirements with our team and get assistance in selecting the right display rack for your business.</p>
         </div>
         <div className="flex flex-col justify-center gap-4 bg-white p-8">
-          <a href="#noida-quote" className="btn-orange justify-center">Get Custom Display Racks for Your Store</a>
+          <QuoteButton className="btn-orange justify-center">Get Custom Display Racks for Your Store</QuoteButton>
           <a href="tel:+918587901795" className="rounded-lg border-2 border-navy p-3 text-center font-bold bg-[#e82f17] text-white">Call +91 8587901795</a>
           <a href="https://wa.me/918587901795" target="_blank" rel="noopener noreferrer" className="rounded-lg border-2 border-navy p-3 text-center font-bold bg-[#25d366] text-white">WhatsApp</a>
           <a href="mailto:aryaindustry36@gmail.com" className="break-all text-center font-semibold text-navy underline">aryaindustry36@gmail.com</a>

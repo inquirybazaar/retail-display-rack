@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const cats = [
   [
     "Supermarket Retail Display Racks",
@@ -54,6 +55,9 @@ export default function CategoryIndex() {
           </li>
         ))}
       </ol>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

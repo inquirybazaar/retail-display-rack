@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { gurgaon } from "@/data/gurgaonContent";
 
 const d = gurgaon.areas;
@@ -108,7 +109,10 @@ export default function AreaCloud() {
           <span className="hidden h-12 w-px bg-navy/40 sm:block" />
           <p className="leading-relaxed text-gray-600">{d.note}</p>
         </div>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

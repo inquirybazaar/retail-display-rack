@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const stores = [
   [
     "Supermarkets & Grocery Stores",
@@ -47,6 +48,9 @@ export default function StoreMosaic() {
           </li>
         ))}
       </ul>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

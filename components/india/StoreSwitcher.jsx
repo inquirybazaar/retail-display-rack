@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -163,7 +164,7 @@ const select = (i) => {
               ))}
             </div>
 
-            <p className="mt-6 max-w-xs text-sm leading-7 text-navy/55">
+            <p className="mt-6 max-w-full text-sm leading-7 text-navy/55">
               Discover storage solutions designed around different retail
               spaces, layouts and product requirements.
             </p>
@@ -240,7 +241,10 @@ const select = (i) => {
           />
         )}
         </div>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2 } from "./sectionStyles";
 import { Cog, Ruler, Flame, PaintBucket, ShieldCheck, Scaling } from "lucide-react";
 
@@ -27,6 +28,9 @@ export default function FactoryPlate() {
           })}
         </ul>
       </div>
-    </section>
+    <div className="mt-10 flex justify-center lg:col-span-2">
+<QuoteButton />
+</div>
+</section>
   );
 }

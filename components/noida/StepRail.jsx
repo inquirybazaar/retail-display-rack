@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const steps = [
   [
     "Share Your Requirements",
@@ -58,6 +59,9 @@ export default function StepRail() {
           </li>
         ))}
       </ol>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

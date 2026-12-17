@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import Image from "next/image";
 import {
   Check,
@@ -90,7 +91,10 @@ export default function ManufacturingUnit() {
             </p>
           </div>
         </div>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

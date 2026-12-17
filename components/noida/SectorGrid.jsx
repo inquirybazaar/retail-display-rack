@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { handleWhatsappClick } from "@/lib/track";
 
@@ -51,9 +52,9 @@ export default function SectorGrid() {
             Share your store location, layout and product requirements with our team to discuss suitable display rack
             options and delivery arrangements.
           </p>
-          <a href="#noida-quote" className="btn-orange mt-1">
+          <QuoteButton className="btn-orange mt-1">
             Get a quotation
-          </a>
+          </QuoteButton>
         </div>
 
         <div className="rounded-3xl bg-navy p-5 shadow-2xl sm:p-7">

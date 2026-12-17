@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { handleWhatsappClick } from "@/lib/track";
@@ -30,9 +31,9 @@ export default function ContactTiles() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <a href="#ghaziabad-quote" className="btn-orange mt-8">
+          <QuoteButton className="btn-orange mt-8">
             {d.button}
-          </a>
+          </QuoteButton>
         </div>
 
         <ul className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-3">

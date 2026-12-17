@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -81,7 +82,10 @@ export default function FeaturedBento() {
           </div>
 
         </div>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

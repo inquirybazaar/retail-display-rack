@@ -44,7 +44,7 @@ export default function India() {
       <NcrDirectory />
       <ReviewsIntro />
       <Testimonials hideHeading />
-      <FAQ items={faqs} title={faqTitle} intro="" />
+      <FAQ showQuote items={faqs} title={faqTitle} intro="" />
       <ClosingPitch />
       <ContactSection />
     </>

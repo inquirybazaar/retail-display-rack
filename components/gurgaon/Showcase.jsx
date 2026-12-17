@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 import { useState } from "react";
 import Link from "next/link";
 import { gurgaon } from "@/data/gurgaonContent";
@@ -28,7 +29,10 @@ export default function Showcase() {
           ))}
         </ul>
       </div>
-      <Link href="/products" className="btn-orange mt-8">{d.link}</Link>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <QuoteButton />
+        <Link href="/products" className="btn-navy">{d.link}</Link>
+      </div>
     </section>
   );
 }

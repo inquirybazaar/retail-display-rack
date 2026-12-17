@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { ghaziabad } from "@/data/ghaziabadContent";
 
 const d = ghaziabad.areas;
@@ -38,7 +39,10 @@ export default function AreaLedger() {
 
           <p className="mt-10 border-t border-navy/15 pt-6 text-[16px] font-semibold leading-relaxed text-navy">{d.closing}</p>
         </div>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

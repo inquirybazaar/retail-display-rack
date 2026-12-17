@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 import { useEffect, useRef, useState } from "react";
 import { gurgaon } from "@/data/gurgaonContent";
 
@@ -118,9 +119,10 @@ export default function StepTabs() {
             </div>
           ))}
 
-          <p className="mt-5 text-center text-xs font-semibold uppercase tracking-widest text-gray-400">
-            Step {on + 1} of {N} · keep scrolling
-          </p>
+          <div className="mt-5 flex flex-col items-center gap-3">
+            <QuoteButton />
+            <p className="text-center text-xs font-semibold uppercase tracking-widest text-gray-400">Step {on + 1} of {N} · keep scrolling</p>
+          </div>
         </div>
       </div>
 

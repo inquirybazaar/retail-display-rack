@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2, lead } from "./sectionStyles";
 
 export default function WhyShelves() {
@@ -22,6 +23,9 @@ export default function WhyShelves() {
           </div>
         ))}
       </dl>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

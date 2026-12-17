@@ -69,7 +69,7 @@ export default function Delhi() {
       <StackedSteps />
       <AreaBoard />
       <Reviews id="delhi-reviews" {...cityReviews.delhi} />
-       <FAQ items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
+       <FAQ showQuote items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
       <TagCta />
     </>
   )

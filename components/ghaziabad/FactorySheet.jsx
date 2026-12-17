@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { Check } from "lucide-react";
 import { ghaziabad } from "@/data/ghaziabadContent";
 
@@ -40,7 +41,10 @@ export default function FactorySheet() {
             ))}
           </ul>
         </div>
-      </div>
+      <div className="mt-10 flex justify-center lg:col-span-2">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

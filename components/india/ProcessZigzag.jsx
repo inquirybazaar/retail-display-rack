@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { MessageSquare, PenTool, Truck, Wrench } from "lucide-react";
 import { process } from "@/data/indiaPage";
 import Heading from "./Heading";
@@ -34,7 +35,10 @@ export default function ProcessZigzag() {
             );
           })}
         </ol>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

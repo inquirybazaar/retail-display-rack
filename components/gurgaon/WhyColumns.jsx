@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { gurgaon } from "@/data/gurgaonContent";
 
 const d = gurgaon.why;
@@ -17,6 +18,9 @@ export default function WhyColumns() {
           </li>
         ))}
       </ul>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

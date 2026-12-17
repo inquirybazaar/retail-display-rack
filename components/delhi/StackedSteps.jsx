@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2, lead } from "./sectionStyles";
 import { Check } from "lucide-react";
 
@@ -27,6 +28,9 @@ export default function StackedSteps() {
           </li>
         ))}
       </ol>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

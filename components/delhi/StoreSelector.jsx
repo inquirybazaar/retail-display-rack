@@ -1,4 +1,5 @@
 "use client";
+import QuoteButton from "@/components/QuoteButton";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -120,9 +121,9 @@ export default function StoreSelector() {
                     <h3 className="text-2xl font-extrabold text-navy">{name}</h3>
                     <p className="mt-2 leading-relaxed text-gray-600">{text}</p>
                   </div>
-                  <a href="#delhi-quote" className="btn-orange justify-center">
+                  <QuoteButton className="btn-orange justify-center">
                     Get a Quotation <ArrowRight aria-hidden="true" className="h-4 w-4" />
-                  </a>
+                  </QuoteButton>
                 </figcaption>
               </div>
             </figure>

@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { categories } from "@/data/indiaPage";
@@ -34,7 +35,10 @@ export default function CategoryIndex() {
         <p className="mt-6 text-center text-[16px] font-bold">
           <Link href="/products" className="underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">{categories.cta}</Link>
         </p>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

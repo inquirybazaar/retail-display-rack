@@ -68,7 +68,7 @@ export default function Noida() {
       <StepRail />
       <SectorGrid />
       <Reviews id="noida-reviews" {...cityReviews.noida} />
-      <FAQ items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
+      <FAQ showQuote items={faqs} title={"Frequently Asked Questions About Display Steel Racks"} intro="" />
       <ContactSplit />
     </>
   )

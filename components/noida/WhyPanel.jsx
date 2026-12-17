@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const rows = [
   [
     "Quality-Tested Products",
@@ -40,6 +41,9 @@ export default function WhyPanel() {
           ))}
         </ul>
       </div>
-    </section>
+    <div className="flex justify-center lg:col-span-2">
+<QuoteButton />
+</div>
+</section>
   );
 }

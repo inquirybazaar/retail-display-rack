@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { Cog, Flame, Hammer, PaintBucket, Ruler, ShieldCheck } from "lucide-react";
 import { gurgaon } from "@/data/gurgaonContent";
 
@@ -67,7 +68,10 @@ export default function Pillars() {
             );
           })}
         </ul>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

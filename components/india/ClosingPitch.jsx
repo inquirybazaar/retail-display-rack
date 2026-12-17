@@ -1,4 +1,5 @@
-import { ArrowDown, Phone } from "lucide-react";
+import QuoteButton from "@/components/QuoteButton";
+import { Phone } from "lucide-react";
 import { closing } from "@/data/indiaPage";
 
 export default function ClosingPitch() {
@@ -34,9 +35,9 @@ export default function ClosingPitch() {
               <a href="tel:+918587901795" className="mt-1 text-[clamp(26px,2.4vw,34px)] font-extrabold text-white hover:text-orange-200">
                 +91 8587901795
               </a>
-              <a href="#contact" className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-black transition-colors hover:bg-orange-100">
-                Send Your Enquiry <ArrowDown aria-hidden="true" className="h-4 w-4" />
-              </a>
+              <QuoteButton className="mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-7 py-3.5 font-bold text-black transition-colors hover:bg-orange-100">
+                Get a Quote
+              </QuoteButton>
             </div>
           </div>
         </div>

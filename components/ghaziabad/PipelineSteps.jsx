@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { ghaziabad } from "@/data/ghaziabadContent";
 
 const d = ghaziabad.steps;
@@ -42,7 +43,10 @@ export default function PipelineSteps() {
             </li>
           ))}
         </ol>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

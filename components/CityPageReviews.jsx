@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { ArrowRight, MapPin, Quote, Star } from "lucide-react";
 
 
@@ -89,7 +90,8 @@ export default function CityPageReviews({ id, featured, ratings, title = "What O
           </ul>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <QuoteButton />
           {showScore && <a
             href="https://www.aryadisplayrack.com/"
             target="_blank"

@@ -43,7 +43,7 @@ export default function Ghaziabad() {
       <PipelineSteps />
       <AreaLedger />
       <Reviews id="ghaziabad-reviews" {...cityReviews.ghaziabad} />
-      <FAQ items={ghaziabadFaqs} title={"Frequently Asked Questions"} intro="" />
+      <FAQ showQuote items={ghaziabadFaqs} title={"Frequently Asked Questions"} intro="" />
       <ContactTiles />
     </>
   )

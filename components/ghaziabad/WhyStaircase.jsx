@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { Factory, IndianRupee, Ruler, ShieldCheck, Truck } from "lucide-react";
 import { ghaziabad } from "@/data/ghaziabadContent";
 
@@ -40,7 +41,10 @@ export default function WhyStaircase() {
             );
           })}
         </ul>
-      </div>
+      <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</div>
     </section>
   );
 }

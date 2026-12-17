@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { gurgaon } from "@/data/gurgaonContent";
 
 const d = gurgaon.cta;
@@ -96,13 +97,10 @@ export default function ActionBand() {
           </p>
 
           <div className="flex flex-col gap-3 text-center font-bold">
-            <a
-              href="#gurgaon-quote"
-              className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-400 px-6 py-4 text-white shadow-lg shadow-orange-900/30 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/50"
-            >
+            <QuoteButton className="group flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-500 to-orange-400 px-6 py-4 text-white shadow-lg shadow-orange-900/30 transition hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-orange-300/50">
               {d.button}
               <ArrowIcon />
-            </a>
+            </QuoteButton>
 
             <div className="my-1 flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-white/60">
               <span className="h-px flex-1 bg-white/25" />

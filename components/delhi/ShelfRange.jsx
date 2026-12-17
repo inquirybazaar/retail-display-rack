@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2, lead } from "./sectionStyles";
 import Link from "next/link";
 
@@ -31,7 +32,7 @@ export default function ShelfRange() {
             </div>
             <div className="flex flex-1 flex-col justify-between gap-4 p-5">
               <p className="font-bold leading-snug text-navy">{name}</p>
-              <a href="#delhi-quote" className="text-sm font-bold text-brand hover:underline">Get a Quotation</a>
+              <QuoteButton product={name} className="text-sm font-bold text-brand hover:underline">Get a Quotation</QuoteButton>
             </div>
           </li>
         ))}

@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const stats = [
   [
     "2011",
@@ -28,6 +29,9 @@ export default function TrustStats() {
           </div>
         ))}
       </div>
-    </section>
+    <div className="section-pad flex justify-center pb-6">
+{/* <QuoteButton /> */}
+</div>
+</section>
   );
 }

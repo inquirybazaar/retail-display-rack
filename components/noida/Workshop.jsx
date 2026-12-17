@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 const specs = [
   "CRC turret punch press",
   "NC press brakes",
@@ -38,6 +39,9 @@ export default function Workshop() {
           ))}
         </ol>
       </div>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

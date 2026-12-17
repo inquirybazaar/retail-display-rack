@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2 } from "./sectionStyles";
 import { MapPin } from "lucide-react";
 
@@ -23,6 +24,9 @@ export default function AreaBoard() {
           </ul>
         </div>
       </div>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }

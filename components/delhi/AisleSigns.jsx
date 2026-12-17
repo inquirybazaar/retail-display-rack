@@ -1,3 +1,4 @@
+import QuoteButton from "@/components/QuoteButton";
 import { wrap, h2, lead } from "./sectionStyles";
 import { ShoppingCart, ShoppingBasket, Apple, Shirt, Footprints, Pill, Smartphone, PencilRuler, Croissant, Megaphone } from "lucide-react";
 
@@ -32,6 +33,9 @@ export default function AisleSigns() {
           );
         })}
       </ul>
-    </section>
+    <div className="mt-10 flex justify-center">
+<QuoteButton />
+</div>
+</section>
   );
 }
