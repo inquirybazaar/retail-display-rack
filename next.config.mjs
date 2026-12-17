@@ -1,6 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: "/retail-display-in-delhi", destination: "/display-steel-rack-manufacturer-in-delhi", permanent: true }];
+  },
   async headers() {
     return [
       {

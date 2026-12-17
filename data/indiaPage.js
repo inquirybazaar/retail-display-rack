@@ -32,7 +32,6 @@ export const unit = {
   paragraphs: [
     "Arya Insulation Pvt. Ltd, We are Indian based company which produces steel goods for both shopfronts and for business use – including shelving and storage facilities.",
     "Since 2011 we collaborate with retailers to create bespoke displays suitable for their products, fitting within their premises and meeting their needs.",
-    "Within our own factory we carry out a range of operations including; stamping, forming, joining, painting and electrostatic powder painting. This enables us to manage both production and subsequent processing.",
   ],
   listTitle: "Our manufacturing capabilities include:",
   capabilities: [
@@ -69,7 +68,6 @@ export const categories = {
   title: "Explore Our Complete Retail Display Rack Categories",
   paragraphs: [
     "Different businesses require different display arrangements. A supermarket needs gondola shelving, a garment showroom needs apparel displays, and a pharmacy requires organised shelving for medicines and healthcare products.",
-    "Arya Insulation offers display rack categories for multiple retail applications.",
   ],
   // categoryList is in the same order as the document
   items: categoryCopy.map(([name, ...text], i) => ({ name, text, image: categoryList[i].image, slug: categoryList[i].slug })),
@@ -151,7 +149,7 @@ export const cities = {
     "We also focus on commercial requirements across Delhi NCR, including Delhi, Noida, Gurgaon and Ghaziabad.",
   ],
   items: [
-    { city: "Delhi", href: "/retail-display-in-delhi", title: "Display Steel Rack Manufacturer in Delhi", text: ["Retailers in Delhi can explore grocery display racks, supermarket gondola units, garment racks, counters and other commercial shelving solutions.", "Whether you are setting up a new shop or renovating an existing showroom, our team can discuss suitable configurations based on your store dimensions and display requirements."] },
+    { city: "Delhi", href: "/display-steel-rack-manufacturer-in-delhi", title: "Display Steel Rack Manufacturer in Delhi", text: ["Retailers in Delhi can explore grocery display racks, supermarket gondola units, garment racks, counters and other commercial shelving solutions.", "Whether you are setting up a new shop or renovating an existing showroom, our team can discuss suitable configurations based on your store dimensions and display requirements."] },
     { city: "Noida", href: "/retail-display-in-noida", title: "Display Steel Rack Manufacturer in Noida", text: ["Businesses in Noida can enquire about customised steel display racks for supermarkets, retail stores, showrooms, pharmacies and commercial outlets.", "Share your required rack categories, dimensions and quantities to discuss the suitable manufacturing options."] },
     { city: "Gurgaon", href: "/retail-display-in-gurgaon", title: "Display Steel Rack Manufacturer in Gurgaon", text: ["For retail businesses in Gurgaon and Gurugram, we offer display rack solutions for supermarkets, departmental stores, garment showrooms and specialist retail outlets.", "Our team can discuss suitable shelving arrangements according to your merchandise and store layout."] },
     { city: "Ghaziabad", title: "Display Steel Rack Manufacturer in Ghaziabad", text: ["Retailers and commercial businesses in Ghaziabad can explore different steel display rack categories, including wall-mounted racks, gondola shelving, garment displays and heavy-duty fixtures.", "Contact us with your requirements to discuss product specifications and delivery arrangements."] },
@@ -162,7 +160,6 @@ export const reviews = {
   title: "Our Customer Reviews",
   paragraphs: [
     "Customer feedback provides useful insights into product quality, communication and the overall buying experience.",
-    "Arya Insulation's website features customer testimonials for supermarket display racks, grocery store racks and wall display racks from customers in New Delhi, Tripura, West Bengal and Maharashtra.",
   ],
 };
 
@@ -177,8 +174,8 @@ export const faqs = [
   ["Are your display racks powder coated?", "Our manufacturing facilities include tank phosphating and powder coating. The final surface treatment depends on the selected product and approved specifications."],
   ["What is the minimum order quantity?", "Minimum order requirements depend on the product type, manufacturing specifications and project scope. Contact our team to confirm the applicable quantity for your requirement."],
   ["How long does delivery take?", "Our website lists a typical delivery period of approximately 7–10 days. Actual timelines depend on the order quantity, product specifications, production schedule and delivery location."],
-  ["Do you supply display racks outside Delhi?", "Yes. Arya Insulation offers pan-India road dispatch. Contact our team to confirm delivery feasibility, applicable freight and timelines for your destination."],
-  ["How can I get a price quotation?", "Share the rack type, dimensions, number of shelves, material preferences, finishing requirements and required quantity. Our team will review the details and provide a project-specific quotation."],
+  // ["Do you supply display racks outside Delhi?", "Yes. Arya Insulation offers pan-India road dispatch. Contact our team to confirm delivery feasibility, applicable freight and timelines for your destination."],
+  // ["How can I get a price quotation?", "Share the rack type, dimensions, number of shelves, material preferences, finishing requirements and required quantity. Our team will review the details and provide a project-specific quotation."],
 ].map(([question, answer]) => ({ question, answer }));
 
 export const closing = {
