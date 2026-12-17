@@ -1,6 +1,5 @@
 import CityHeader from "@/components/CityHeader";
 import ContactSection from "@/components/ContactSection";
-import Stats from "@/components/delhi/Stats";
 import FAQ from "@/components/FAQ";
 import Testimonials from "@/components/Testimonials";
 import CategoryIndex from "@/components/india/CategoryIndex";
