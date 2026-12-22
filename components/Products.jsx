@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -13,13 +13,16 @@ import {
   Package,
   Store,
 } from "lucide-react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay } from "swiper/modules";
-import "swiper/css";
 import MediaSlot from "./MediaSlot";
 import { products } from "@/data/content";
 
-const MIN_SLIDES = 12;
+// cards rendered on each side of the active one (enough for very wide screens)
+const RANGE = 4;
+const GAP = 20;
+const AUTOPLAY_MS = 3500;
+
+// modulo that also works for negative numbers
+const mod = (n, m) => ((n % m) + m) % m;
 
 const ICONS = [ShoppingCart, Layers, Server, Package, Store];
 
@@ -27,15 +30,31 @@ const WAVE_MASK =
   "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 26 C22 -4 42 0 60 24 S90 52 100 30 L100 100 L0 100 Z' fill='black'/%3E%3C/svg%3E\")";
 
 export default function Products() {
-  const swiperRef = useRef(null);
-  const [active, setActive] = useState(0);
+  // position keeps counting up/down; the product shown is position % products.length,
+  // so the row can never "run out" of cards
+  const [position, setPosition] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const swiped = useRef(false);
 
-  const slides = useMemo(() => {
-    const copies = Math.max(1, Math.ceil(MIN_SLIDES / products.length));
-    return Array.from({ length: copies }, (_, c) =>
-      products.map((p, i) => ({ ...p, _key: `${p.slug}-${c}`, _icon: ICONS[i % ICONS.length] }))
-    ).flat();
-  }, []);
+  const count = products.length;
+  const active = mod(position, count);
+
+  const slidePrev = () => setPosition((p) => p - 1);
+  const slideNext = () => setPosition((p) => p + 1);
+  const slideTo = (i) => {
+    let diff = mod(i - active, count);
+    if (diff > count / 2) diff -= count; // take the shorter way round
+    setPosition((p) => p + diff);
+  };
+
+  // autoplay: restarts after every slide change, waits while hovered or tab hidden
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(() => {
+      if (!document.hidden) setPosition((p) => p + 1);
+    }, AUTOPLAY_MS);
+    return () => clearInterval(id);
+  }, [paused, position]);
 
   return (
     <section id="products" className="bg-soft overflow-hidden py-6 md:py-20">
@@ -83,7 +102,7 @@ export default function Products() {
           <button
             type="button"
             aria-label="Previous"
-            onClick={() => swiperRef.current?.slidePrev()}
+            onClick={slidePrev}
             className="absolute left-3 top-[40%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
           >
             <ChevronLeft className="h-5 w-5" />
@@ -91,34 +110,43 @@ export default function Products() {
           <button
             type="button"
             aria-label="Next"
-            onClick={() => swiperRef.current?.slideNext()}
+            onClick={slideNext}
             className="absolute right-3 top-[40%] z-30 flex h-11 w-11 items-center justify-center rounded-full bg-white text-navy shadow-[0_6px_18px_rgba(20,40,90,0.18)] transition hover:scale-105"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          <Swiper
-            className="products-swiper relative z-10 !pb-24 !pt-6 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
-            modules={[Autoplay]}
-            onSwiper={(s) => (swiperRef.current = s)}
-            onSlideChange={(s) => setActive(s.realIndex % products.length)}
-            grabCursor
-            centeredSlides
-            loop
-            loopAdditionalSlides={products.length}
-            slidesPerView="auto"
-            spaceBetween={20}
-            speed={800}
-            watchSlidesProgress
-            autoplay={{ delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }}
+          <motion.div
+            className="products-swiper relative z-10 cursor-grab touch-pan-y select-none overflow-hidden pb-24 pt-6 active:cursor-grabbing [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+            onPointerDownCapture={() => (swiped.current = false)}
+            onPanEnd={(_, info) => {
+              if (Math.abs(info.offset.x) < 40) return;
+              swiped.current = true;
+              if (info.offset.x < 0) slideNext();
+              else slidePrev();
+            }}
+            onClickCapture={(e) => swiped.current && e.preventDefault()} // a swipe must not open the product
+            onDragStart={(e) => e.preventDefault()}
           >
-            {slides.map((item) => {
-              const Icon = item._icon;
-              return (
-                <SwiperSlide
-                  key={item._key}
-                  className="product-slide group/slide !h-auto !w-[210px] sm:!w-[240px] lg:!w-[250px]"
-                >
+            <div className="relative h-[282px] sm:h-[322px] lg:h-[335px]">
+              {Array.from({ length: RANGE * 2 + 1 }, (_, n) => {
+                const offset = n - RANGE;
+                const index = position + offset;
+                const i = mod(index, count);
+                const item = products[i];
+                const Icon = ICONS[i % ICONS.length];
+                const isNear = Math.abs(offset) <= 1;
+                return (
+                  <div
+                    key={index}
+                    aria-hidden={!isNear}
+                    className={`product-slide swiper-slide group/slide !absolute left-1/2 top-0 !h-auto !w-[210px] transition-transform duration-[800ms] ease-out sm:!w-[240px] lg:!w-[250px] ${
+                      offset === 0 ? "swiper-slide-active" : ""
+                    }`}
+                    style={{ transform: `translateX(calc(-50% + ${offset} * (100% + ${GAP}px)))` }}
+                  >
                   {/* mirror reflection lives on this wrapper so it moves with the card */}
                   <div
                     className="product-card-wrap"
@@ -127,7 +155,13 @@ export default function Products() {
                         "below 6px linear-gradient(to bottom, transparent 76%, rgba(255,255,255,0.32))",
                     }}
                   >
-                    <Link href={`/${item.slug}`} aria-label={`View ${item.title}`} className="block">
+                    <Link
+                      href={`/${item.slug}`}
+                      aria-label={`View ${item.title}`}
+                      tabIndex={isNear ? 0 : -1}
+                      draggable={false}
+                      className="block"
+                    >
                       <article
                         className="product-card relative aspect-[250/335] overflow-hidden rounded-[26px] border-2 border-[#e6ecf7] bg-white shadow-[0_12px_30px_rgba(30,55,110,0.10)] transition-[border-color,box-shadow] duration-500
                           group-[.swiper-slide-active]/slide:border-orange-400
@@ -200,10 +234,11 @@ export default function Products() {
                       </article>
                     </Link>
                   </div>
-                </SwiperSlide>
-              );
-            })}
-          </Swiper>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
 
           {/* indicator dots: one per real product (not per duplicated slide) */}
           <div className="absolute inset-x-0 bottom-3 z-30 flex justify-center gap-2">
@@ -212,7 +247,7 @@ export default function Products() {
                 key={p.slug}
                 type="button"
                 aria-label={`Go to ${p.title}`}
-                onClick={() => swiperRef.current?.slideToLoop(i)}
+                onClick={() => slideTo(i)}
                 className={`h-2.5 rounded-full transition-all duration-300 ${
                   i === active ? "w-7 bg-brand" : "w-2.5 bg-navy/20 hover:bg-navy/40"
                 }`}
