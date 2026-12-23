@@ -534,15 +534,16 @@ export default function ProductView({ product, category, related, details, waNum
                   Brochure
                 </a>
                 <a
-                  href={wa}
-                  onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`WhatsApp us about ${product.title}`}
-                  className="flex h-11 w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm transition hover:brightness-95"
-                >
-                  <WhatsAppIcon className="h-5 w-5" />
-                </a>
+  href={wa}
+  onClick={() => handleWhatsappClick({ source: "Website Navbar" })}
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label={`WhatsApp us about ${product.title}`}
+  className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#25D366] px-5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#1DA851]"
+>
+  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+  WhatsApp
+</a>
               </div>
 
               {/* Key specs at a glance */}
